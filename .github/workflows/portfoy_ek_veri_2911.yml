@@ -1,0 +1,56 @@
+name: portfoy-ek-veri-2911
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/portfoy_ek_veri_2911.yml']
+permissions:
+  contents: write
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: '.github', sparse-checkout-cone-mode: false}
+      - name: metrics 5m (OI, LSR) + 1m klines (TOTAL vekil sepeti, ETH)
+        run: |
+          mkdir -p data/patch2911/metrics data/patch2911/k1m
+          python3 - <<'PY'
+          import io, zipfile, urllib.request, datetime as dt, gzip, csv
+          from concurrent.futures import ThreadPoolExecutor
+          def rd(u):
+            try: return urllib.request.urlopen(u,timeout=60).read()
+            except Exception as e: return None
+          log=[]
+          days=[(dt.date(2026,5,1)+dt.timedelta(days=i)).isoformat() for i in range((dt.date(2026,11,28)-dt.date(2026,5,1)).days+1)]
+          for s in ['XMRUSDT','1000PEPEUSDT','BTCUSDT','BATUSDT']:
+            urls=[f'https://data.binance.vision/data/futures/um/daily/metrics/{s}/{s}-metrics-{d}.zip' for d in days]
+            with ThreadPoolExecutor(12) as ex: res=list(ex.map(rd,urls))
+            rows=[]; hdr=None; miss=0
+            for b in res:
+              if not b: miss+=1; continue
+              z=zipfile.ZipFile(io.BytesIO(b)); L=z.read(z.namelist()[0]).decode().splitlines()
+              if L and not L[0][:1].isdigit(): hdr=L[0]; L=L[1:]
+              rows+=L
+            with gzip.open(f'data/patch2911/metrics/{s}_metrics_5m_20260501_20261128.csv.gz','wt') as f: f.write((hdr or '')+'\n'+'\n'.join(rows)+'\n')
+            log.append(f'{s} metrics {len(rows)} satır, eksik gün {miss}')
+          months=['2026-04','2026-05','2026-06','2026-07','2026-08','2026-09','2026-10']; nd=[(dt.date(2026,11,1)+dt.timedelta(days=i)).isoformat() for i in range(28)]
+          for s in ['ETHUSDT','BNBUSDT','SOLUSDT','XRPUSDT','DOGEUSDT','ADAUSDT','TRXUSDT','LINKUSDT','BTCUSDT']:
+            urls=[f'https://data.binance.vision/data/futures/um/monthly/klines/{s}/1m/{s}-1m-{m}.zip' for m in months]+[f'https://data.binance.vision/data/futures/um/daily/klines/{s}/1m/{s}-1m-{d}.zip' for d in nd]
+            with ThreadPoolExecutor(12) as ex: res=list(ex.map(rd,urls))
+            rows=[]; miss=0
+            for b in res:
+              if not b: miss+=1; continue
+              z=zipfile.ZipFile(io.BytesIO(b)); rows+=[l.split(',')[:6] for l in z.read(z.namelist()[0]).decode().splitlines() if l[:1].isdigit()]
+            rows.sort(key=lambda r:int(r[0]))
+            with gzip.open(f'data/patch2911/k1m/{s}_1m_20260401_20261128.csv.gz','wt',newline='') as f:
+              w=csv.writer(f); w.writerow(['time','open','high','low','close','volume']); w.writerows(rows)
+            log.append(f'{s} 1m {len(rows)} satır, eksik dosya {miss}')
+          open('data/patch2911/EK_LOG.txt','w').write('\n'.join(log)+'\n'); print('\n'.join(log))
+          PY
+      - name: commit
+        run: |
+          git config user.name "ohlc-bot"; git config user.email "ohlc-bot@users.noreply.github.com"
+          git add --sparse data/patch2911 || true
+          git commit -m "data: metrics 5m (XMR, PEPE, BTC, BAT) + 1m TOTAL vekil sepeti 2026-04 → 11-28" || echo nothing
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 15; done
