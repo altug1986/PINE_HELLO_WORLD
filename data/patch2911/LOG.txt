@@ -1,10 +1,20 @@
-XMRUSDT HATA https://fapi3.binance.com Expecting value: line 1 column 1 (char 0)
-DOGEUSDT HATA https://fapi3.binance.com Expecting value: line 1 column 1 (char 0)
-1000PEPEUSDT HATA https://fapi3.binance.com Expecting value: line 1 column 1 (char 0)
-BATUSDT HATA https://fapi3.binance.com Expecting value: line 1 column 1 (char 0)
-LTCUSDT HATA https://fapi3.binance.com Expecting value: line 1 column 1 (char 0)
-ETCUSDT HATA https://fapi3.binance.com Expecting value: line 1 column 1 (char 0)
-ADAUSDT HATA https://fapi3.binance.com Expecting value: line 1 column 1 (char 0)
-BTCDOMUSDT HATA https://fapi3.binance.com Expecting value: line 1 column 1 (char 0)
-BTCUSDT HATA https://fapi3.binance.com Expecting value: line 1 column 1 (char 0)
-ZECUSDT HATA https://fapi3.binance.com Expecting value: line 1 column 1 (char 0)
+XMRUSDT 2026-11-29 zip yok (HTTP Error 404: Not Found)
+XMRUSDT 7200 satır, son 2026-11-28 23:59 UTC, boşluk 0, kaynak zip
+DOGEUSDT 2026-11-29 zip yok (HTTP Error 404: Not Found)
+DOGEUSDT 7200 satır, son 2026-11-28 23:59 UTC, boşluk 0, kaynak zip
+1000PEPEUSDT 2026-11-29 zip yok (HTTP Error 404: Not Found)
+1000PEPEUSDT 7200 satır, son 2026-11-28 23:59 UTC, boşluk 0, kaynak zip
+BATUSDT 2026-11-29 zip yok (HTTP Error 404: Not Found)
+BATUSDT 7200 satır, son 2026-11-28 23:59 UTC, boşluk 0, kaynak zip
+LTCUSDT 2026-11-29 zip yok (HTTP Error 404: Not Found)
+LTCUSDT 7200 satır, son 2026-11-28 23:59 UTC, boşluk 0, kaynak zip
+ETCUSDT 2026-11-29 zip yok (HTTP Error 404: Not Found)
+ETCUSDT 7200 satır, son 2026-11-28 23:59 UTC, boşluk 0, kaynak zip
+ADAUSDT 2026-11-29 zip yok (HTTP Error 404: Not Found)
+ADAUSDT 7200 satır, son 2026-11-28 23:59 UTC, boşluk 0, kaynak zip
+BTCDOMUSDT 2026-11-29 zip yok (HTTP Error 404: Not Found)
+BTCDOMUSDT 7200 satır, son 2026-11-28 23:59 UTC, boşluk 0, kaynak zip
+BTCUSDT 2026-11-29 zip yok (HTTP Error 404: Not Found)
+BTCUSDT 7200 satır, son 2026-11-28 23:59 UTC, boşluk 0, kaynak zip
+ZECUSDT 2026-11-29 zip yok (HTTP Error 404: Not Found)
+ZECUSDT 7200 satır, son 2026-11-28 23:59 UTC, boşluk 0, kaynak zip
