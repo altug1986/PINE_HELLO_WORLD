@@ -1,0 +1,13 @@
+XMRUSDT metrics 61056 satır, eksik gün 0
+1000PEPEUSDT metrics 61056 satır, eksik gün 0
+BTCUSDT metrics 61056 satır, eksik gün 0
+BATUSDT metrics 61046 satır, eksik gün 0
+ETHUSDT 1m 348480 satır, eksik dosya 0
+BNBUSDT 1m 348480 satır, eksik dosya 0
+SOLUSDT 1m 348480 satır, eksik dosya 0
+XRPUSDT 1m 348480 satır, eksik dosya 0
+DOGEUSDT 1m 348480 satır, eksik dosya 0
+ADAUSDT 1m 348480 satır, eksik dosya 0
+TRXUSDT 1m 348480 satır, eksik dosya 0
+LINKUSDT 1m 348480 satır, eksik dosya 0
+BTCUSDT 1m 348480 satır, eksik dosya 0
