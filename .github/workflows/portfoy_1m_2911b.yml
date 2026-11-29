@@ -1,0 +1,78 @@
+name: portfoy-1m-2911b
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/portfoy_1m_2911b.yml']
+permissions:
+  contents: write
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: '.github', sparse-checkout-cone-mode: false}
+      - name: 1m 24 Kas → 29 Kas 11:53 UTC (günlük zip + 29 Kas canlı yedek kaynaklar)
+        run: |
+          mkdir -p data/patch2911
+          python3 - <<'PY'
+          import io, zipfile, json, urllib.request, csv, gzip, time, datetime as dt
+          UA={'User-Agent':'Mozilla/5.0'}
+          def rd(u,t=60): return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=t).read()
+          t1=1795866840000; d29=1795824000000
+          SY=['XMRUSDT','DOGEUSDT','1000PEPEUSDT','BATUSDT','LTCUSDT','ETCUSDT','ADAUSDT','BTCDOMUSDT','BTCUSDT','ZECUSDT']
+          log=[]
+          for s in SY:
+            rows=[]
+            for d in ['2026-11-24','2026-11-25','2026-11-26','2026-11-27','2026-11-28','2026-11-29']:
+              u=f'https://data.binance.vision/data/futures/um/daily/klines/{s}/1m/{s}-1m-{d}.zip'
+              try:
+                z=zipfile.ZipFile(io.BytesIO(rd(u))); rows+=[l.split(',')[:12] for l in z.read(z.namelist()[0]).decode().splitlines() if l[:1].isdigit()]
+              except Exception as e: log.append(f'{s} {d} zip yok ({str(e)[:40]})')
+            src='zip'
+            last=max([int(r[0]) for r in rows],default=0)
+            if last < t1-60000:   # 29 Kas canlı: fapi alternatifleri
+              got=[]; 
+              for h in ['https://fapi.binance.com','https://fapi1.binance.com','https://fapi2.binance.com','https://www.binance.com']:
+                try:
+                  s0=max(last+60000,d29)
+                  while s0<t1:
+                    r=json.loads(rd(f'{h}/fapi/v1/klines?symbol={s}&interval=1m&startTime={s0}&endTime={t1-1}&limit=1500',30))
+                    if not r: break
+                    got+=[[str(v) for v in x] for x in r if x[0]<t1]; s0=r[-1][0]+60000
+                  if got: src=f'zip+{h}'; break
+                except Exception as e: log.append(f'{s} {h} HATA {str(e)[:50]}')
+              if not got and s not in ('BTCDOMUSDT',):
+                sp={'1000PEPEUSDT':'PEPEUSDT'}.get(s,s); k=1000.0 if s=='1000PEPEUSDT' else 1.0
+                for h in ['https://data-api.binance.vision','https://api.binance.com']:
+                  try:
+                    s0=max(last+60000,d29)
+                    while s0<t1:
+                      r=json.loads(rd(f'{h}/api/v3/klines?symbol={sp}&interval=1m&startTime={s0}&endTime={t1-1}&limit=1000',30))
+                      if not r: break
+                      got+=[[str(x[0])]+[str(float(v)*k) for v in x[1:5]]+[str(v) for v in x[5:12]] for x in r if x[0]<t1]; s0=r[-1][0]+60000
+                    if got: src=f'zip+SPOT VEKİL {h}'; break
+                  except Exception as e: log.append(f'{s} spot {h} HATA {str(e)[:50]}')
+              if not got and s=='XMRUSDT':
+                try:
+                  r=json.loads(rd('https://api.kraken.com/0/public/OHLC?pair=XMRUSD&interval=1&since='+str((max(last+60000,d29))//1000)))
+                  k=[x for x in list(r['result'].values())[0] if isinstance(x,list)]
+                  got=[[str(int(x[0])*1000),x[1],x[2],x[3],x[4],x[6],'','','','','',''] for x in k if int(x[0])*1000<t1]; src='zip+KRAKEN XMRUSD VEKİL'
+                except Exception as e: log.append(f'{s} kraken HATA {str(e)[:50]}')
+              rows+=got
+            rows=sorted({int(r[0]):r for r in rows}.values(),key=lambda r:int(r[0]))
+            if not rows: log.append(f'{s} VERİ YOK'); continue
+            fn=f'data/patch2911/{s}_1m_UTC_20261124_THROUGH_20261129_1153.csv.gz'
+            with gzip.open(fn,'wt',newline='') as f:
+              w=csv.writer(f); w.writerow(['open_time','open','high','low','close','volume','close_time','quote_volume','trades','taker_buy_base_volume','taker_buy_quote_volume','ignore'])
+              for r in rows: w.writerow(r)
+            gaps=sum(1 for a,b in zip(rows,rows[1:]) if int(b[0])-int(a[0])!=60000)
+            log.append(f'{s} {len(rows)} satır, son {time.strftime("%Y-%m-%d %H:%M",time.gmtime(int(rows[-1][0])/1000))} UTC, boşluk {gaps}, kaynak {src}')
+          open('data/patch2911/LOG.txt','w').write('\n'.join(log)+'\n'); print('\n'.join(log))
+          PY
+      - name: commit
+        run: |
+          git config user.name "ohlc-bot"; git config user.email "ohlc-bot@users.noreply.github.com"
+          git add --sparse data/patch2911 || true
+          git commit -m "data: portföy 10 parite 1m 24 Kas → 29 Kas 11:53 UTC (zip + canlı yedek)" || echo nothing
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 15; done
