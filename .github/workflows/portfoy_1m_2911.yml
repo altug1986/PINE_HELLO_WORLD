@@ -1,0 +1,50 @@
+name: portfoy-1m-2911
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/portfoy_1m_2911.yml']
+permissions:
+  contents: write
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: '.github', sparse-checkout-cone-mode: false}
+      - name: fapi 1m 2026-11-24 00:00 → 2026-11-29 11:54 UTC (14:54 TR)
+        run: |
+          mkdir -p data/patch2911
+          python3 - <<'PY'
+          import json, urllib.request, csv, gzip, time
+          H=['https://fapi.binance.com','https://fapi1.binance.com','https://fapi2.binance.com','https://fapi3.binance.com']
+          def get(path):
+            err=''
+            for h in H:
+              try: return json.loads(urllib.request.urlopen(h+path,timeout=30).read())
+              except Exception as e: err=f'{h} {e}'
+            raise RuntimeError(err)
+          t0=1795478400000; t1=1795866840000   # 24 Kas 00:00 UTC → 29 Kas 11:54 UTC (son mum 11:53)
+          log=[]
+          for sym in ['XMRUSDT','DOGEUSDT','1000PEPEUSDT','BATUSDT','LTCUSDT','ETCUSDT','ADAUSDT','BTCDOMUSDT','BTCUSDT','ZECUSDT']:
+            try:
+              out=[]; s=t0
+              while s<t1:
+                r=get(f'/fapi/v1/klines?symbol={sym}&interval=1m&startTime={s}&endTime={t1-1}&limit=1500')
+                if not r: break
+                out+=[x for x in r if x[0]<t1]; s=r[-1][0]+60000
+              fn=f'data/patch2911/{sym}_1m_UTC_20261124_THROUGH_20261129_1153.csv.gz'
+              with gzip.open(fn,'wt',newline='') as f:
+                w=csv.writer(f); w.writerow(['open_time','open','high','low','close','volume','close_time','quote_volume','trades','taker_buy_base_volume','taker_buy_quote_volume','ignore'])
+                for x in out: w.writerow(x)
+              gaps=sum(1 for a,b in zip(out,out[1:]) if b[0]-a[0]!=60000)
+              log.append(f'{sym} {len(out)} satır, ilk {time.strftime("%Y-%m-%d %H:%M",time.gmtime(out[0][0]/1000))} son {time.strftime("%Y-%m-%d %H:%M",time.gmtime(out[-1][0]/1000))} UTC, boşluk {gaps}')
+            except Exception as e: log.append(f'{sym} HATA {e}')
+          open('data/patch2911/LOG.txt','w').write('\n'.join(log)+'\n'); print('\n'.join(log))
+          PY
+      - name: commit
+        run: |
+          git config user.name "ohlc-bot"; git config user.email "ohlc-bot@users.noreply.github.com"
+          git add --sparse data/patch2911 || true
+          git commit -m "data: portföy 10 parite 1m fapi 24 Kas 00:00 → 29 Kas 11:53 UTC" || echo nothing
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 15; done
