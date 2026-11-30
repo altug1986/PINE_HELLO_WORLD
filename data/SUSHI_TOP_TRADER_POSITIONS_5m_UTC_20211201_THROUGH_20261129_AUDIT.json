@@ -1,0 +1,14 @@
+{
+  "symbol": "SUSHIUSDT",
+  "interval": "5m",
+  "start_utc": "2021-12-01",
+  "end_utc": "2026-11-29",
+  "days_scanned": 1825,
+  "status_counts": {
+    "OK": 1825
+  },
+  "unique_rows": 525308,
+  "toptrader_valid_rows": 433120,
+  "source": "https://data.binance.vision/data/futures/um/daily/metrics/SUSHIUSDT/",
+  "source_time_warning": "RAW Binance create_time (UTC). Backtest öncesi zaman semantiğini XMR kanonik dosyasıyla karşılaştır."
+}
