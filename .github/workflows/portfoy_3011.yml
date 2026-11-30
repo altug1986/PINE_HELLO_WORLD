@@ -8,47 +8,43 @@ permissions:
 jobs:
   dl:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: '.github', sparse-checkout-cone-mode: false}
-      - name: 29-30 Kas 1m + metrics (bekleyerek)
+      - name: 29 Kas 1m + metrics (eksikler yayınlanana kadar 5 dk aralıkla, en çok 100 dk)
         run: |
           mkdir -p data/patch3011
           python3 - <<'PY'
-          import io, zipfile, urllib.request, gzip, csv
+          import io, zipfile, urllib.request, gzip, csv, time
           def rd(u):
             try: return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=60).read()
             except Exception as e: return None
-          log=[]; D=['2026-11-29','2026-11-30']
-          for s in ['XMRUSDT','DOGEUSDT','1000PEPEUSDT','BATUSDT','LTCUSDT','ETCUSDT','ADAUSDT','BTCDOMUSDT','BTCUSDT','ZECUSDT','ETHUSDT','BNBUSDT','SOLUSDT','XRPUSDT','TRXUSDT','LINKUSDT']:
-            rows=[]
-            for d in D:
-              b=None
-              for _ in range(8 if d=='2026-11-29' else 1):
-                b=rd(f'https://data.binance.vision/data/futures/um/daily/klines/{s}/1m/{s}-1m-{d}.zip')
-                if b: break
-                import time; time.sleep(180)
-              if not b: log.append(f'{s} {d} yok'); continue
-              z=zipfile.ZipFile(io.BytesIO(b)); rows+=[l.split(',')[:6] for l in z.read(z.namelist()[0]).decode().splitlines() if l[:1].isdigit()]
-            with gzip.open(f'data/patch3011/{s}_1m.csv.gz','wt',newline='') as f:
-              w=csv.writer(f); w.writerow(['time','open','high','low','close','volume']); w.writerows(rows)
-            log.append(f'{s} 1m {len(rows)}')
-          for s in ['XMRUSDT','1000PEPEUSDT','BTCUSDT','BATUSDT']:
-            out=[]; hdr=None
-            for d in D:
-              b=rd(f'https://data.binance.vision/data/futures/um/daily/metrics/{s}/{s}-metrics-{d}.zip')
-              if not b: log.append(f'{s} metrics {d} yok'); continue
+          d='2026-11-29'
+          K=['XMRUSDT','DOGEUSDT','1000PEPEUSDT','BATUSDT','LTCUSDT','ETCUSDT','ADAUSDT','BTCDOMUSDT','BTCUSDT','ZECUSDT','ETHUSDT','BNBUSDT','SOLUSDT','XRPUSDT','TRXUSDT','LINKUSDT']
+          M=['XMRUSDT','1000PEPEUSDT','BTCUSDT','BATUSDT']
+          todo=[('k',s) for s in K]+[('m',s) for s in M]; log=[]
+          for it in range(21):
+            for kind,s in list(todo):
+              u=f'https://data.binance.vision/data/futures/um/daily/klines/{s}/1m/{s}-1m-{d}.zip' if kind=='k' else f'https://data.binance.vision/data/futures/um/daily/metrics/{s}/{s}-metrics-{d}.zip'
+              b=rd(u)
+              if not b: continue
               z=zipfile.ZipFile(io.BytesIO(b)); L=z.read(z.namelist()[0]).decode().splitlines()
-              if L and not L[0][:1].isdigit(): hdr=L[0]; L=L[1:]
-              out+=L
-            with gzip.open(f'data/patch3011/{s}_metrics.csv.gz','wt') as f: f.write((hdr or '')+'\n'+'\n'.join(out)+'\n')
-            log.append(f'{s} metrics {len(out)}')
+              if kind=='k':
+                rows=[l.split(',')[:6] for l in L if l[:1].isdigit()]
+                with gzip.open(f'data/patch3011/{s}_1m.csv.gz','wt',newline='') as f:
+                  w=csv.writer(f); w.writerow(['time','open','high','low','close','volume']); w.writerows(rows)
+              else:
+                with gzip.open(f'data/patch3011/{s}_metrics.csv.gz','wt') as f: f.write('\n'.join(L)+'\n')
+              log.append(f'{kind} {s} {len(L)} (deneme {it})'); todo.remove((kind,s))
+            if not todo: break
+            time.sleep(300)
+          log+= [f'EKSİK {k} {s}' for k,s in todo]
           open('data/patch3011/LOG.txt','w').write('\n'.join(log)+'\n'); print('\n'.join(log))
           PY
       - name: commit
         run: |
           git config user.name "ohlc-bot"; git config user.email "ohlc-bot@users.noreply.github.com"
           git add --sparse data/patch3011 || true
-          git commit -m "data: 29-30 Kas 1m + metrics" || echo nothing
+          git commit -m "data: 29 Kas 1m + metrics (tam)" || echo nothing
           for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 15; done
