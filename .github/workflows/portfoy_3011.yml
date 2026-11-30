@@ -8,11 +8,11 @@ permissions:
 jobs:
   dl:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: '.github', sparse-checkout-cone-mode: false}
-      - name: 29-30 Kas 1m + metrics (yeniden)
+      - name: 29-30 Kas 1m + metrics (bekleyerek)
         run: |
           mkdir -p data/patch3011
           python3 - <<'PY'
@@ -24,7 +24,11 @@ jobs:
           for s in ['XMRUSDT','DOGEUSDT','1000PEPEUSDT','BATUSDT','LTCUSDT','ETCUSDT','ADAUSDT','BTCDOMUSDT','BTCUSDT','ZECUSDT','ETHUSDT','BNBUSDT','SOLUSDT','XRPUSDT','TRXUSDT','LINKUSDT']:
             rows=[]
             for d in D:
-              b=rd(f'https://data.binance.vision/data/futures/um/daily/klines/{s}/1m/{s}-1m-{d}.zip')
+              b=None
+              for _ in range(8 if d=='2026-11-29' else 1):
+                b=rd(f'https://data.binance.vision/data/futures/um/daily/klines/{s}/1m/{s}-1m-{d}.zip')
+                if b: break
+                import time; time.sleep(180)
               if not b: log.append(f'{s} {d} yok'); continue
               z=zipfile.ZipFile(io.BytesIO(b)); rows+=[l.split(',')[:6] for l in z.read(z.namelist()[0]).decode().splitlines() if l[:1].isdigit()]
             with gzip.open(f'data/patch3011/{s}_1m.csv.gz','wt',newline='') as f:
