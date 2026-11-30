@@ -1,0 +1,46 @@
+name: sushi-eski
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/sushi_eski.yml']
+permissions:
+  contents: write
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: '.github', sparse-checkout-cone-mode: false}
+      - name: SUSHI / 1000SHIB / BCH 1m 2023-04 → 2026-11-28
+        run: |
+          mkdir -p data/aday3011
+          python3 - <<'PY'
+          import io, zipfile, urllib.request, datetime as dt, gzip, csv
+          from concurrent.futures import ThreadPoolExecutor
+          def rd(u):
+            try: return urllib.request.urlopen(u,timeout=90).read()
+            except Exception: return None
+          ms=[]; d=dt.date(2020,9,1)
+          while d<=dt.date(2023,3,1): ms.append(d.strftime('%Y-%m')); d=(d.replace(day=28)+dt.timedelta(days=4)).replace(day=1)
+          ds=[(dt.date(2026,11,1)+dt.timedelta(days=i)).isoformat() for i in range(0)]
+          log=[]
+          for s in ['SUSHIUSDT']:
+            us=[f'https://data.binance.vision/data/futures/um/monthly/klines/{s}/1m/{s}-1m-{m}.zip' for m in ms]+[f'https://data.binance.vision/data/futures/um/daily/klines/{s}/1m/{s}-1m-{x}.zip' for x in ds]
+            with ThreadPoolExecutor(12) as ex: res=list(ex.map(rd,us))
+            rows=[]; miss=0
+            for b in res:
+              if not b: miss+=1; continue
+              z=zipfile.ZipFile(io.BytesIO(b)); rows+=[l.split(',')[:6] for l in z.read(z.namelist()[0]).decode().splitlines() if l[:1].isdigit()]
+            rows.sort(key=lambda r:int(r[0]))
+            with gzip.open(f'data/aday3011/{s}_1m_202009_202303.csv.gz','wt',newline='') as f:
+              w=csv.writer(f); w.writerow(['time','open','high','low','close','volume']); w.writerows(rows)
+            log.append(f'{s} {len(rows)} satır, eksik dosya {miss}')
+          open('data/aday3011/LOG2.txt','w').write('\n'.join(log)+'\n'); print('\n'.join(log))
+          PY
+      - name: commit
+        run: |
+          git config user.name "ohlc-bot"; git config user.email "ohlc-bot@users.noreply.github.com"
+          git add --sparse data/aday3011 || true
+          git commit -m "data: SUSHI 1m 2020-09 → 2023-03" || echo nothing
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 15; done
