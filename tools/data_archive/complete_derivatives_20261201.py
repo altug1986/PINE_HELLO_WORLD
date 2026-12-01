@@ -69,6 +69,8 @@ def gap_stats(keys,step=STEP):
 def metrics_btc():
     print("BTC METRICS: ingest original source labels",flush=True)
     data={}; counters=Counter(); provenance=Counter()
+    fresh_raw = os.getenv("CYBORG_FORCE_RAW") == "1"
+    if fresh_raw: print("Direct source rebuild: no legacy or patch import",flush=True)
     # Use only explicit source/raw timestamps from normalized historical archive; no guessed shifts.
     def add(row,src,policy,ts,prefer):
         try:
@@ -87,7 +89,7 @@ def metrics_btc():
                 merged=tuple(a or b for a,b in zip(old,v));data[t]=(merged,osrc+("|"+src if any(b and not a for a,b in zip(old,v)) else ""),opol)
         else:data[t]=(v,src,policy)
     original=ROOT/"BTCUSDT_OI_5m_UTC_20200910_THROUGH_20261119.csv.gz"
-    if original.exists():
+    if original.exists() and not fresh_raw:
         with gzip.open(original,"rt",encoding="utf-8-sig",newline="") as f:
             reader=csv.DictReader(f);print("BTC original columns:",reader.fieldnames,flush=True)
             for r in reader:
@@ -97,7 +99,7 @@ def metrics_btc():
     else: print("Original missing; source redownload required",flush=True)
     patches=[ROOT/"patch2911/metrics/BTCUSDT_metrics_5m_20260501_20261128.csv.gz",ROOT/"patch3011/BTCUSDT_metrics.csv.gz"]
     for p in patches:
-        if not p.exists(): continue
+        if fresh_raw or not p.exists(): continue
         with gzip.open(p,"rt",encoding="utf-8-sig",newline="") as f:
             for r in csv.DictReader(f):add(r,"raw_patch:"+p.name,"RAW_SOURCE_LABEL",r.get("create_time",""),True)
     # Source download every incomplete day; preserve existing valid values if older file no longer exists.
@@ -126,6 +128,7 @@ def metrics_btc():
     if not data: raise RuntimeError("No BTC metrics data")
     report={"symbol":"BTCUSDT","market":"USD-M perpetual","interval":"5m","requested_start":str(BTC_START),"requested_end":str(END),
         "timestamp_warning":"Original Binance archive create_time RAW. No guessed timestamp normalization or forward fill; validate point-in-time availability against API before using on bar close. Older source policy retained.",
+        "source_mode":"DIRECT_BINANCE_VISION_ONLY" if fresh_raw else "LEGACY_PLUS_SOURCE_BACKFILL",
         "counts":dict(counters),"download_days":dict(Counter(r[1] for r in manifest)),
         "row_count":len(data),"first_raw_utc":iso_ms(min(data)),"last_raw_utc":iso_ms(max(data)),"fields":{}}
     keys=sorted(data)
