@@ -1,0 +1,55 @@
+name: sushi-patch-0112
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/sushi_patch_0112.yml']
+permissions:
+  contents: write
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: '.github', sparse-checkout-cone-mode: false}
+      - name: daily 1m klines + metrics 2026-11-29 → 2026-11-30
+        run: |
+          mkdir -p data/patch0112
+          python3 - <<'PY'
+          import io, zipfile, urllib.request, datetime as dt, gzip, csv, time
+          days=['2026-11-29','2026-11-30']; log=[]
+          def zipget(u):
+            for k in range(3):
+              try: return zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(u,timeout=60).read()))
+              except Exception as e: err=e; time.sleep(5)
+            raise err
+          for s in ['SUSHIUSDT','XMRUSDT','BTCDOMUSDT','BTCUSDT']:
+            rows=[]
+            for d in days:
+              try:
+                z=zipget(f'https://data.binance.vision/data/futures/um/daily/klines/{s}/1m/{s}-1m-{d}.zip')
+                rows+=[l.split(',') for l in z.read(z.namelist()[0]).decode().splitlines() if l[:1].isdigit()]
+              except Exception as e: log.append(f'{s} {d} kline YOK ({e})')
+            if rows:
+              with gzip.open(f'data/patch0112/{s}_1m.csv.gz','wt',newline='') as f:
+                w=csv.writer(f); w.writerow(['time','open','high','low','close','volume','quote_volume','trades','taker_buy_base','taker_buy_quote'])
+                for r in rows: w.writerow([r[0],r[1],r[2],r[3],r[4],r[5],r[7],r[8],r[9],r[10]])
+              log.append(f'{s} 1m {len(rows)} satır, son {dt.datetime.utcfromtimestamp(int(rows[-1][0])/1000)}')
+          for s in ['SUSHIUSDT','XMRUSDT','BTCUSDT']:
+            lines=[]; hdr=None
+            for d in days:
+              try:
+                z=zipget(f'https://data.binance.vision/data/futures/um/daily/metrics/{s}/{s}-metrics-{d}.zip')
+                L=z.read(z.namelist()[0]).decode().splitlines(); hdr=L[0]; lines+=L[1:]
+              except Exception as e: log.append(f'{s} {d} metrics YOK ({e})')
+            if lines:
+              with gzip.open(f'data/patch0112/{s}_metrics.csv.gz','wt') as f: f.write(hdr+'\n'+'\n'.join(lines)+'\n')
+              log.append(f'{s} metrics {len(lines)} satır')
+          open('data/patch0112/LOG.txt','w').write('\n'.join(log)+'\n'); print('\n'.join(log))
+          PY
+      - name: commit
+        run: |
+          git config user.name "ohlc-bot"; git config user.email "ohlc-bot@users.noreply.github.com"
+          git add --sparse data/patch0112 || true
+          git commit -m "data: SUSHI/XMR/BTCDOM/BTC 1m + metrics 29–30 Kas" || echo nothing
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 15; done
