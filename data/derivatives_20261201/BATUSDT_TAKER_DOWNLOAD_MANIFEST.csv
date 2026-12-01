@@ -126,3 +126,4 @@ period,period_type,status,rows_added,zip_sha256
 2026-11-29,daily,OK,288,59a27581e8dae13afb2ca442413347d46dcd3920bc0686dece707aaf5bc1b17f
 2026-11-30,daily,HTTP_404,0,
 2026-11-30,api_patch,OK,288,
+2023-09-19T16:00:00Z,api_gap,OK,1,

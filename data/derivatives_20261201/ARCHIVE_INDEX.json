@@ -1,5 +1,5 @@
 {
-  "created_utc": "2026-12-01T03:48:56.526372+00:00",
+  "created_utc": "2026-12-01T03:53:54.884010+00:00",
   "reports": {
     "BTCUSDT_METRICS_AUDIT.json": {
       "symbol": "BTCUSDT",
@@ -117,13 +117,13 @@
       "symbol": "BTCUSDT",
       "market": "USD-M perpetual",
       "interval": "5m",
-      "requested_start": "2019-09-01",
+      "requested_start": "2019-09-08",
       "requested_end": "2026-11-30",
-      "start_utc": "2019-12-31T00:00:00Z",
+      "start_utc": "2019-09-08T17:55:00Z",
       "end_open_utc": "2026-11-30T23:55:00Z",
       "end_available_from_utc": "2026-12-01T00:00:00Z",
-      "rows": 727776,
-      "expected_from_first_observed_to_end": 727776,
+      "rows": 760393,
+      "expected_from_first_observed_to_end": 760393,
       "missing_from_first_observed_to_end": 0,
       "gap_ranges": 0,
       "missing_internal_bars": 0,
@@ -131,13 +131,21 @@
       "sources": {
         "BINANCE_VISION_DAILY": 8640,
         "BINANCE_VISION_MONTHLY": 718848,
-        "BINANCE_FAPI_20261130": 288
+        "BINANCE_FAPI_20261130": 288,
+        "BINANCE_FAPI_2019_BACKFILL": 32617
       },
       "source_status": {
         "HTTP_404": 127,
-        "OK": 113
+        "OK": 142
       },
-      "method": "Official Binance 5m futures OHLCV kline taker buy volume; sell=total-buy; delta=buy-sell. No fake subdivisions or fills. available_from=open+5m; 1000PEPE qty refers to 1000PEPE contract units."
+      "method": "Official Binance 5m futures OHLCV kline taker buy volume; sell=total-buy; delta=buy-sell. No fake subdivisions or fills. available_from=open+5m; 1000PEPE qty refers to 1000PEPE contract units.",
+      "early_archive_backfill": {
+        "rows": 32617,
+        "from_utc": "2019-09-08T17:55:00.000Z",
+        "to_utc": "2019-12-30T23:55:00.000Z",
+        "gaps": 0,
+        "source": "official Binance USD-M Klines API; original monthly archive HTTP 404"
+      }
     },
     "BATUSDT_TAKER_AUDIT.json": {
       "symbol": "BATUSDT",
@@ -148,11 +156,11 @@
       "start_utc": "2020-02-13T08:05:00Z",
       "end_open_utc": "2026-11-30T23:55:00Z",
       "end_available_from_utc": "2026-12-01T00:00:00Z",
-      "rows": 715006,
+      "rows": 715007,
       "expected_from_first_observed_to_end": 715007,
-      "missing_from_first_observed_to_end": 1,
-      "gap_ranges": 1,
-      "missing_internal_bars": 1,
+      "missing_from_first_observed_to_end": 0,
+      "gap_ranges": 0,
+      "missing_internal_bars": 0,
       "quality": {
         "duplicates": 478,
         "invalid_rows": 2
@@ -160,13 +168,19 @@
       "sources": {
         "BINANCE_VISION_MONTHLY": 706366,
         "BINANCE_VISION_DAILY": 8352,
-        "BINANCE_FAPI_20261130": 288
+        "BINANCE_FAPI_20261130": 288,
+        "BINANCE_FAPI_20230919_REPAIR": 1
       },
       "source_status": {
-        "OK": 113,
+        "OK": 114,
         "HTTP_404": 14
       },
-      "method": "Official Binance 5m futures OHLCV kline taker buy volume; sell=total-buy; delta=buy-sell. No fake subdivisions or fills. available_from=open+5m; 1000PEPE qty refers to 1000PEPE contract units."
+      "method": "Official Binance 5m futures OHLCV kline taker buy volume; sell=total-buy; delta=buy-sell. No fake subdivisions or fills. available_from=open+5m; 1000PEPE qty refers to 1000PEPE contract units.",
+      "api_gap_repair": {
+        "open_time_utc": "2023-09-19T16:00:00Z",
+        "rows_added": 1,
+        "source": "Binance official USD-M 5m kline API"
+      }
     },
     "BTCUSDT_FUNDING_AUDIT.json": {
       "source": "Binance USD-M fundingRate official API",
@@ -232,8 +246,8 @@
     },
     {
       "file": "BATUSDT_PERP_TAKER_BUY_SELL_5m_2023_UTC.csv.gz",
-      "bytes": 8966461,
-      "sha256": "8ba4dd5e598fa0703be08a614d46d4189b32220b77d8eebed4cdb19a5637365f"
+      "bytes": 8966597,
+      "sha256": "e52839dba7eb1883715838cb192e0738a50650c532b0f3f2f02560cb83c26482"
     },
     {
       "file": "BATUSDT_PERP_TAKER_BUY_SELL_5m_2024_UTC.csv.gz",
@@ -252,18 +266,18 @@
     },
     {
       "file": "BATUSDT_TAKER_AUDIT.json",
-      "bytes": 895,
-      "sha256": "419bae7350cef3d9110b407b117ef1c68be4a88e4c3f4d4afea9a79faac1d5c7"
+      "bytes": 1079,
+      "sha256": "5ee3735542867d2e97f18a45a16501d21553f18ef1f98ffdb66834293c87087f"
     },
     {
       "file": "BATUSDT_TAKER_DOWNLOAD_MANIFEST.csv",
-      "bytes": 10574,
-      "sha256": "364eed301e17601c78d48e93933952b05c40877b7f1e9b24586f250c3c9fbe62"
+      "bytes": 10610,
+      "sha256": "431397cac4e9efb8ba70a5765e4f84f5d638835f043ef0eb60fa2c7289298bc9"
     },
     {
       "file": "BATUSDT_TAKER_MISSING_5m_RANGES.csv",
-      "bytes": 104,
-      "sha256": "9d9bf01943f2a71cb70a44adad8df9989c2a2c23ad90e70945e8fbcc6f86ef65"
+      "bytes": 58,
+      "sha256": "ab7f9c4a65fb7bff6373cf6cc6335631a87bde352cc397ea82a8fb12786aaa19"
     },
     {
       "file": "BTCUSDT_FUNDING_AUDIT.json",
@@ -307,8 +321,8 @@
     },
     {
       "file": "BTCUSDT_PERP_TAKER_BUY_SELL_5m_2019_UTC.csv.gz",
-      "bytes": 26815,
-      "sha256": "8e7758f0db41d158d7c7da17dc079cea5d0d2e687b463567792d052ee1a6ba87"
+      "bytes": 2924159,
+      "sha256": "c160d9d24a301dd390ff546eb46634c352020161bb49ae94d5bd043a0ee5439f"
     },
     {
       "file": "BTCUSDT_PERP_TAKER_BUY_SELL_5m_2020_UTC.csv.gz",
@@ -347,13 +361,13 @@
     },
     {
       "file": "BTCUSDT_TAKER_AUDIT.json",
-      "bytes": 848,
-      "sha256": "45831f67edf0d24ecf5c91eb562cc49e1b04b56954234d81cd907bdb2b868659"
+      "bytes": 1129,
+      "sha256": "23f44142bb61d6ac07981c4afd26e17fd71bb77279a487862c8601663d8d0eba"
     },
     {
       "file": "BTCUSDT_TAKER_DOWNLOAD_MANIFEST.csv",
-      "bytes": 13964,
-      "sha256": "57558785c591e0a518890df4575e38471983a80e52eebc4194ffd66fad8dfdec"
+      "bytes": 16078,
+      "sha256": "bb797279e6b8d5af3776a06aab477fdb4b7fd28891951d7ee225364de93089f0"
     },
     {
       "file": "BTCUSDT_TAKER_MISSING_5m_RANGES.csv",
