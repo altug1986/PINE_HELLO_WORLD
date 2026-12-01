@@ -1,0 +1,404 @@
+{
+  "created_utc": "2026-12-01T03:48:56.526372+00:00",
+  "reports": {
+    "BTCUSDT_METRICS_AUDIT.json": {
+      "symbol": "BTCUSDT",
+      "market": "USD-M perpetual",
+      "interval": "5m",
+      "requested_start": "2020-09-10",
+      "requested_end": "2026-11-30",
+      "timestamp_warning": "Original Binance archive create_time RAW. No guessed timestamp normalization or forward fill; validate point-in-time availability against API before using on bar close. Older source policy retained.",
+      "counts": {
+        "overlap_rows": 188668,
+        "conflicting_overlap": 176893
+      },
+      "download_days": {
+        "OK": 427,
+        "HTTP_404": 1
+      },
+      "row_count": 653703,
+      "first_raw_utc": "2020-09-10T00:00:00Z",
+      "last_raw_utc": "2026-11-29T23:55:00Z",
+      "fields": {
+        "open_interest_qty": {
+          "valid": 653476,
+          "missing_or_invalid": 227,
+          "valid_pct_of_observed": 99.96527,
+          "first_raw_utc": "2020-09-10T00:00:00Z",
+          "last_raw_utc": "2026-11-29T23:55:00Z",
+          "gap_ranges": 220,
+          "missing_internal_bars": 860
+        },
+        "open_interest_usdt": {
+          "valid": 653458,
+          "missing_or_invalid": 245,
+          "valid_pct_of_observed": 99.96252,
+          "first_raw_utc": "2020-09-10T00:00:00Z",
+          "last_raw_utc": "2026-11-29T23:55:00Z",
+          "gap_ranges": 219,
+          "missing_internal_bars": 878
+        },
+        "top_trader_accounts_ls": {
+          "valid": 561488,
+          "missing_or_invalid": 92215,
+          "valid_pct_of_observed": 85.89344,
+          "first_raw_utc": "2020-09-10T00:00:00Z",
+          "last_raw_utc": "2026-11-29T23:55:00Z",
+          "gap_ranges": 176,
+          "missing_internal_bars": 92848
+        },
+        "top_trader_positions_ls": {
+          "valid": 561523,
+          "missing_or_invalid": 92180,
+          "valid_pct_of_observed": 85.8988,
+          "first_raw_utc": "2020-09-10T00:00:00Z",
+          "last_raw_utc": "2026-11-29T23:55:00Z",
+          "gap_ranges": 174,
+          "missing_internal_bars": 92813
+        },
+        "global_accounts_ls": {
+          "valid": 647916,
+          "missing_or_invalid": 5787,
+          "valid_pct_of_observed": 99.11474,
+          "first_raw_utc": "2020-09-10T00:00:00Z",
+          "last_raw_utc": "2026-11-29T23:55:00Z",
+          "gap_ranges": 167,
+          "missing_internal_bars": 6420
+        },
+        "taker_buy_sell_ratio": {
+          "valid": 616432,
+          "missing_or_invalid": 37271,
+          "valid_pct_of_observed": 94.29848,
+          "first_raw_utc": "2020-09-10T00:00:00Z",
+          "last_raw_utc": "2026-11-29T23:55:00Z",
+          "gap_ranges": 167,
+          "missing_internal_bars": 37904
+        }
+      },
+      "row_gaps": {
+        "gap_ranges": 156,
+        "missing_internal_bars": 633
+      },
+      "source_group_counts": {
+        "legacy": 470305,
+        "BINANCE_VISION": 122342,
+        "raw_patch": 61056
+      }
+    },
+    "1000PEPEUSDT_TAKER_AUDIT.json": {
+      "symbol": "1000PEPEUSDT",
+      "market": "USD-M perpetual",
+      "interval": "5m",
+      "requested_start": "2023-05-01",
+      "requested_end": "2026-11-30",
+      "start_utc": "2023-05-05T16:30:00Z",
+      "end_open_utc": "2026-11-30T23:55:00Z",
+      "end_available_from_utc": "2026-12-01T00:00:00Z",
+      "rows": 375930,
+      "expected_from_first_observed_to_end": 375930,
+      "missing_from_first_observed_to_end": 0,
+      "gap_ranges": 0,
+      "missing_internal_bars": 0,
+      "quality": {
+        "duplicates": 90
+      },
+      "sources": {
+        "BINANCE_VISION_MONTHLY": 367290,
+        "BINANCE_VISION_DAILY": 8352,
+        "BINANCE_FAPI_20261130": 288
+      },
+      "source_status": {
+        "OK": 73,
+        "HTTP_404": 6
+      },
+      "method": "Official Binance 5m futures OHLCV kline taker buy volume; sell=total-buy; delta=buy-sell. No fake subdivisions or fills. available_from=open+5m; 1000PEPE qty refers to 1000PEPE contract units."
+    },
+    "BTCUSDT_TAKER_AUDIT.json": {
+      "symbol": "BTCUSDT",
+      "market": "USD-M perpetual",
+      "interval": "5m",
+      "requested_start": "2019-09-01",
+      "requested_end": "2026-11-30",
+      "start_utc": "2019-12-31T00:00:00Z",
+      "end_open_utc": "2026-11-30T23:55:00Z",
+      "end_available_from_utc": "2026-12-01T00:00:00Z",
+      "rows": 727776,
+      "expected_from_first_observed_to_end": 727776,
+      "missing_from_first_observed_to_end": 0,
+      "gap_ranges": 0,
+      "missing_internal_bars": 0,
+      "quality": {},
+      "sources": {
+        "BINANCE_VISION_DAILY": 8640,
+        "BINANCE_VISION_MONTHLY": 718848,
+        "BINANCE_FAPI_20261130": 288
+      },
+      "source_status": {
+        "HTTP_404": 127,
+        "OK": 113
+      },
+      "method": "Official Binance 5m futures OHLCV kline taker buy volume; sell=total-buy; delta=buy-sell. No fake subdivisions or fills. available_from=open+5m; 1000PEPE qty refers to 1000PEPE contract units."
+    },
+    "BATUSDT_TAKER_AUDIT.json": {
+      "symbol": "BATUSDT",
+      "market": "USD-M perpetual",
+      "interval": "5m",
+      "requested_start": "2020-02-01",
+      "requested_end": "2026-11-30",
+      "start_utc": "2020-02-13T08:05:00Z",
+      "end_open_utc": "2026-11-30T23:55:00Z",
+      "end_available_from_utc": "2026-12-01T00:00:00Z",
+      "rows": 715006,
+      "expected_from_first_observed_to_end": 715007,
+      "missing_from_first_observed_to_end": 1,
+      "gap_ranges": 1,
+      "missing_internal_bars": 1,
+      "quality": {
+        "duplicates": 478,
+        "invalid_rows": 2
+      },
+      "sources": {
+        "BINANCE_VISION_MONTHLY": 706366,
+        "BINANCE_VISION_DAILY": 8352,
+        "BINANCE_FAPI_20261130": 288
+      },
+      "source_status": {
+        "OK": 113,
+        "HTTP_404": 14
+      },
+      "method": "Official Binance 5m futures OHLCV kline taker buy volume; sell=total-buy; delta=buy-sell. No fake subdivisions or fills. available_from=open+5m; 1000PEPE qty refers to 1000PEPE contract units."
+    },
+    "BTCUSDT_FUNDING_AUDIT.json": {
+      "source": "Binance USD-M fundingRate official API",
+      "rows": 7916,
+      "start_utc": "2019-09-10T08:00:00.000Z",
+      "end_utc": "2026-11-30T16:00:00.000Z",
+      "greater_than_8h_plus_1min_intervals": 0,
+      "duplicate_count": 0,
+      "requested_through": "2026-11-30",
+      "no_synthetic_events": true
+    }
+  },
+  "files": [
+    {
+      "file": "1000PEPEUSDT_PERP_TAKER_BUY_SELL_5m_2023_UTC.csv.gz",
+      "bytes": 6683534,
+      "sha256": "f9d34e04ff98f5c92424ff5c65f812047904f37d412c74e5e25041b65948edf5"
+    },
+    {
+      "file": "1000PEPEUSDT_PERP_TAKER_BUY_SELL_5m_2024_UTC.csv.gz",
+      "bytes": 10246863,
+      "sha256": "cf1338db7a78bf442dc1a4d916181b65f6810a656772a85bc72b7fcf785a6543"
+    },
+    {
+      "file": "1000PEPEUSDT_PERP_TAKER_BUY_SELL_5m_2025_UTC.csv.gz",
+      "bytes": 10186005,
+      "sha256": "c923297e10605617d9be15e905a17df77fee161453f323412458705cb8ba5537"
+    },
+    {
+      "file": "1000PEPEUSDT_PERP_TAKER_BUY_SELL_5m_2026_UTC.csv.gz",
+      "bytes": 9199487,
+      "sha256": "4edaeab0e9fefcc945765895f287c9df6da64050c732e01685d22568477508d7"
+    },
+    {
+      "file": "1000PEPEUSDT_TAKER_AUDIT.json",
+      "bytes": 874,
+      "sha256": "b06adeb709b9609cb621fa40f553ba91c1b284ff50b2555413f5e7c9e096e19e"
+    },
+    {
+      "file": "1000PEPEUSDT_TAKER_DOWNLOAD_MANIFEST.csv",
+      "bytes": 6736,
+      "sha256": "7b1489593ca2fbd0ce2fc4f54736a48b7b51e3e12ae85858042ad45c8a9b1a33"
+    },
+    {
+      "file": "1000PEPEUSDT_TAKER_MISSING_5m_RANGES.csv",
+      "bytes": 59,
+      "sha256": "b1c6ae166ab279128a12699575a4257a1ff4ec02c277c9c9ba87f0410cf272af"
+    },
+    {
+      "file": "BATUSDT_PERP_TAKER_BUY_SELL_5m_2020_UTC.csv.gz",
+      "bytes": 7760216,
+      "sha256": "222e08d9b56d833c07099b985d52803e97525d3fafeaa21beef8f8aec76cff59"
+    },
+    {
+      "file": "BATUSDT_PERP_TAKER_BUY_SELL_5m_2021_UTC.csv.gz",
+      "bytes": 9174836,
+      "sha256": "a3e7982add2ea4492ca6e2a47a15c6a3f0f1a6ba82dc250e7684881befaf6bd7"
+    },
+    {
+      "file": "BATUSDT_PERP_TAKER_BUY_SELL_5m_2022_UTC.csv.gz",
+      "bytes": 9060951,
+      "sha256": "545ef3112dcf4d5913c7df4d1093331c7c8716f922985916911d22193abdd246"
+    },
+    {
+      "file": "BATUSDT_PERP_TAKER_BUY_SELL_5m_2023_UTC.csv.gz",
+      "bytes": 8966461,
+      "sha256": "8ba4dd5e598fa0703be08a614d46d4189b32220b77d8eebed4cdb19a5637365f"
+    },
+    {
+      "file": "BATUSDT_PERP_TAKER_BUY_SELL_5m_2024_UTC.csv.gz",
+      "bytes": 8947673,
+      "sha256": "aba3afa2fcfda75df0df03ebeb35f2a808e0253214b7a153d0b01ee4d2d6b120"
+    },
+    {
+      "file": "BATUSDT_PERP_TAKER_BUY_SELL_5m_2025_UTC.csv.gz",
+      "bytes": 8931163,
+      "sha256": "9a97384a7f936e881cffc30f1557a6486a7cba5032cf7265d1d1ac18d77941d9"
+    },
+    {
+      "file": "BATUSDT_PERP_TAKER_BUY_SELL_5m_2026_UTC.csv.gz",
+      "bytes": 8182573,
+      "sha256": "9bf02505f0b193e3eef98d5665b0388a7debdb8b92800cc8366ddf550f9485bd"
+    },
+    {
+      "file": "BATUSDT_TAKER_AUDIT.json",
+      "bytes": 895,
+      "sha256": "419bae7350cef3d9110b407b117ef1c68be4a88e4c3f4d4afea9a79faac1d5c7"
+    },
+    {
+      "file": "BATUSDT_TAKER_DOWNLOAD_MANIFEST.csv",
+      "bytes": 10574,
+      "sha256": "364eed301e17601c78d48e93933952b05c40877b7f1e9b24586f250c3c9fbe62"
+    },
+    {
+      "file": "BATUSDT_TAKER_MISSING_5m_RANGES.csv",
+      "bytes": 104,
+      "sha256": "9d9bf01943f2a71cb70a44adad8df9989c2a2c23ad90e70945e8fbcc6f86ef65"
+    },
+    {
+      "file": "BTCUSDT_FUNDING_AUDIT.json",
+      "bytes": 293,
+      "sha256": "ff07c24f15b2bae0ca1da5a60052473979111df2d2044878706024190d2a2b7b"
+    },
+    {
+      "file": "BTCUSDT_FUNDING_EVENTS_20190910_20261130.csv",
+      "bytes": 770671,
+      "sha256": "bdbcb27116b42f84a38ef5b95cc1519cd87c5b9df5b7e28a9ee49589f36b642e"
+    },
+    {
+      "file": "BTCUSDT_METRICS_5m_UTC_RAW_20200910_20261130.csv.gz",
+      "bytes": 25395352,
+      "sha256": "247690801ed7dd96d68f500c466fc044e048c290361ec7fbd4db7b9679cc4ec7"
+    },
+    {
+      "file": "BTCUSDT_METRICS_AUDIT.json",
+      "bytes": 2553,
+      "sha256": "1e0dd484cbb8f39193137dd87022c13417fc704c3ff2864269a3a87b65c3b417"
+    },
+    {
+      "file": "BTCUSDT_METRICS_DOWNLOAD_MANIFEST.csv",
+      "bytes": 35937,
+      "sha256": "7460b8fe25a9a272202fff47cc8e1651e5a6e10ab1029ca4d452cf3365983f2c"
+    },
+    {
+      "file": "BTCUSDT_METRICS_MISSING_5m_RANGES.csv",
+      "bytes": 7090,
+      "sha256": "8a783cc7a166d18f4d8cc49617c62c10d2829bf349c01cf2b354c01defbf6496"
+    },
+    {
+      "file": "BTCUSDT_OI_10m_UTC_RAW_20200910_20261130.csv.gz",
+      "bytes": 6474078,
+      "sha256": "260c8f8e739f7828d667377f1c41135a697c3e2250e7602b2a0d7b8761dcb959"
+    },
+    {
+      "file": "BTCUSDT_OI_5m_UTC_RAW_20200910_20261130.csv.gz",
+      "bytes": 12797416,
+      "sha256": "8c31c50f1b9b94f1ed47766e828a445319511b52c1238a6ed3101662af79ce40"
+    },
+    {
+      "file": "BTCUSDT_PERP_TAKER_BUY_SELL_5m_2019_UTC.csv.gz",
+      "bytes": 26815,
+      "sha256": "8e7758f0db41d158d7c7da17dc079cea5d0d2e687b463567792d052ee1a6ba87"
+    },
+    {
+      "file": "BTCUSDT_PERP_TAKER_BUY_SELL_5m_2020_UTC.csv.gz",
+      "bytes": 9652980,
+      "sha256": "b36b29203b2de14b4bf16ea14162e2f303c9c73a1871d12a607a3a2379ed5269"
+    },
+    {
+      "file": "BTCUSDT_PERP_TAKER_BUY_SELL_5m_2021_UTC.csv.gz",
+      "bytes": 9900817,
+      "sha256": "afc2039e2443da00aa986cd872d91e9a258faffe8daf92f147f1e4f5858b69ab"
+    },
+    {
+      "file": "BTCUSDT_PERP_TAKER_BUY_SELL_5m_2022_UTC.csv.gz",
+      "bytes": 9766509,
+      "sha256": "b22c5592390e69b2cb060f774c59e0ef797f55dd5b2069b512542ae65980fc08"
+    },
+    {
+      "file": "BTCUSDT_PERP_TAKER_BUY_SELL_5m_2023_UTC.csv.gz",
+      "bytes": 9682666,
+      "sha256": "0b9be2bb162fb84c602d598c29a0c25e1b19f9ef106f068fc24ba5258d8dab72"
+    },
+    {
+      "file": "BTCUSDT_PERP_TAKER_BUY_SELL_5m_2024_UTC.csv.gz",
+      "bytes": 9769954,
+      "sha256": "ad675120b769e731d278b9eb008ff9e26bc764e7166e66a907579d8bb58b9873"
+    },
+    {
+      "file": "BTCUSDT_PERP_TAKER_BUY_SELL_5m_2025_UTC.csv.gz",
+      "bytes": 9688150,
+      "sha256": "2851954dab89e18ca6cbf627046b1071d6b1bf58c2e5849699005a4804f95c8a"
+    },
+    {
+      "file": "BTCUSDT_PERP_TAKER_BUY_SELL_5m_2026_UTC.csv.gz",
+      "bytes": 8817530,
+      "sha256": "bd7d2f87d2906d146aaabd55e93b0c83fc1f4b0c1a9cf315ed05bdda8627d5cd"
+    },
+    {
+      "file": "BTCUSDT_TAKER_AUDIT.json",
+      "bytes": 848,
+      "sha256": "45831f67edf0d24ecf5c91eb562cc49e1b04b56954234d81cd907bdb2b868659"
+    },
+    {
+      "file": "BTCUSDT_TAKER_DOWNLOAD_MANIFEST.csv",
+      "bytes": 13964,
+      "sha256": "57558785c591e0a518890df4575e38471983a80e52eebc4194ffd66fad8dfdec"
+    },
+    {
+      "file": "BTCUSDT_TAKER_MISSING_5m_RANGES.csv",
+      "bytes": 59,
+      "sha256": "b1c6ae166ab279128a12699575a4257a1ff4ec02c277c9c9ba87f0410cf272af"
+    },
+    {
+      "file": "BTCUSDT_TOP_TRADER_ACCOUNTS_5m_UTC_RAW_20200910_20261130.csv.gz",
+      "bytes": 6745740,
+      "sha256": "dc1ddcb041982e3313ee1b935aabb5f3a01be38f0776f46cbf3a4228ce04cb58"
+    },
+    {
+      "file": "BTCUSDT_TOP_TRADER_POSITIONS_5m_UTC_RAW_20200910_20261130.csv.gz",
+      "bytes": 6135364,
+      "sha256": "7f6fd6b774c416adbe768ec928338adc1fd8ac5b6c5928d75d6ff60363e2d0aa"
+    },
+    {
+      "file": "BTCUSDT_global_accounts_ls_MISSING_5m_RANGES.csv",
+      "bytes": 7590,
+      "sha256": "fc3e0b8e589f9721f747a524e99f2fe7add8e306198abebf4909a33b58c0865c"
+    },
+    {
+      "file": "BTCUSDT_open_interest_qty_MISSING_5m_RANGES.csv",
+      "bytes": 9974,
+      "sha256": "46af9454c210fba14e3062add20471d99d0f40285724e98b20083aca275b8499"
+    },
+    {
+      "file": "BTCUSDT_open_interest_usdt_MISSING_5m_RANGES.csv",
+      "bytes": 9931,
+      "sha256": "33319f4792261a938383f86cceaa3752bd104c3bca1d233de142d98c78916f5b"
+    },
+    {
+      "file": "BTCUSDT_taker_buy_sell_ratio_MISSING_5m_RANGES.csv",
+      "bytes": 7595,
+      "sha256": "0d3e4e481887b911424c3dc291a1f0f04daee1a9df6a03fc56c5573ea4c76b47"
+    },
+    {
+      "file": "BTCUSDT_top_trader_accounts_ls_MISSING_5m_RANGES.csv",
+      "bytes": 8013,
+      "sha256": "b6fd11d8ce9b2a2358cec60fb5a0dfda721f512ec218e7feefa67f6d9237f0c1"
+    },
+    {
+      "file": "BTCUSDT_top_trader_positions_ls_MISSING_5m_RANGES.csv",
+      "bytes": 7922,
+      "sha256": "e2c1a342a94e56122ca675809aca2d1e73400a23707db6d51286209cb15a22ab"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "symbol": "BATUSDT",
+  "market": "USD-M perpetual",
+  "interval": "5m",
+  "requested_start": "2020-02-01",
+  "requested_end": "2026-11-30",
+  "start_utc": "2020-02-13T08:05:00Z",
+  "end_open_utc": "2026-11-30T23:55:00Z",
+  "end_available_from_utc": "2026-12-01T00:00:00Z",
+  "rows": 715006,
+  "expected_from_first_observed_to_end": 715007,
+  "missing_from_first_observed_to_end": 1,
+  "gap_ranges": 1,
+  "missing_internal_bars": 1,
+  "quality": {
+    "duplicates": 478,
+    "invalid_rows": 2
+  },
+  "sources": {
+    "BINANCE_VISION_MONTHLY": 706366,
+    "BINANCE_VISION_DAILY": 8352,
+    "BINANCE_FAPI_20261130": 288
+  },
+  "source_status": {
+    "OK": 113,
+    "HTTP_404": 14
+  },
+  "method": "Official Binance 5m futures OHLCV kline taker buy volume; sell=total-buy; delta=buy-sell. No fake subdivisions or fills. available_from=open+5m; 1000PEPE qty refers to 1000PEPE contract units."
+}

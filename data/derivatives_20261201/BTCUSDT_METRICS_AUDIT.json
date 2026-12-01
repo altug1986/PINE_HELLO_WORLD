@@ -1,0 +1,84 @@
+{
+  "symbol": "BTCUSDT",
+  "market": "USD-M perpetual",
+  "interval": "5m",
+  "requested_start": "2020-09-10",
+  "requested_end": "2026-11-30",
+  "timestamp_warning": "Original Binance archive create_time RAW. No guessed timestamp normalization or forward fill; validate point-in-time availability against API before using on bar close. Older source policy retained.",
+  "counts": {
+    "overlap_rows": 188668,
+    "conflicting_overlap": 176893
+  },
+  "download_days": {
+    "OK": 427,
+    "HTTP_404": 1
+  },
+  "row_count": 653703,
+  "first_raw_utc": "2020-09-10T00:00:00Z",
+  "last_raw_utc": "2026-11-29T23:55:00Z",
+  "fields": {
+    "open_interest_qty": {
+      "valid": 653476,
+      "missing_or_invalid": 227,
+      "valid_pct_of_observed": 99.96527,
+      "first_raw_utc": "2020-09-10T00:00:00Z",
+      "last_raw_utc": "2026-11-29T23:55:00Z",
+      "gap_ranges": 220,
+      "missing_internal_bars": 860
+    },
+    "open_interest_usdt": {
+      "valid": 653458,
+      "missing_or_invalid": 245,
+      "valid_pct_of_observed": 99.96252,
+      "first_raw_utc": "2020-09-10T00:00:00Z",
+      "last_raw_utc": "2026-11-29T23:55:00Z",
+      "gap_ranges": 219,
+      "missing_internal_bars": 878
+    },
+    "top_trader_accounts_ls": {
+      "valid": 561488,
+      "missing_or_invalid": 92215,
+      "valid_pct_of_observed": 85.89344,
+      "first_raw_utc": "2020-09-10T00:00:00Z",
+      "last_raw_utc": "2026-11-29T23:55:00Z",
+      "gap_ranges": 176,
+      "missing_internal_bars": 92848
+    },
+    "top_trader_positions_ls": {
+      "valid": 561523,
+      "missing_or_invalid": 92180,
+      "valid_pct_of_observed": 85.8988,
+      "first_raw_utc": "2020-09-10T00:00:00Z",
+      "last_raw_utc": "2026-11-29T23:55:00Z",
+      "gap_ranges": 174,
+      "missing_internal_bars": 92813
+    },
+    "global_accounts_ls": {
+      "valid": 647916,
+      "missing_or_invalid": 5787,
+      "valid_pct_of_observed": 99.11474,
+      "first_raw_utc": "2020-09-10T00:00:00Z",
+      "last_raw_utc": "2026-11-29T23:55:00Z",
+      "gap_ranges": 167,
+      "missing_internal_bars": 6420
+    },
+    "taker_buy_sell_ratio": {
+      "valid": 616432,
+      "missing_or_invalid": 37271,
+      "valid_pct_of_observed": 94.29848,
+      "first_raw_utc": "2020-09-10T00:00:00Z",
+      "last_raw_utc": "2026-11-29T23:55:00Z",
+      "gap_ranges": 167,
+      "missing_internal_bars": 37904
+    }
+  },
+  "row_gaps": {
+    "gap_ranges": 156,
+    "missing_internal_bars": 633
+  },
+  "source_group_counts": {
+    "legacy": 470305,
+    "BINANCE_VISION": 122342,
+    "raw_patch": 61056
+  }
+}
