@@ -2,13 +2,13 @@
   "symbol": "BTCUSDT",
   "market": "USD-M perpetual",
   "interval": "5m",
-  "requested_start": "2019-09-01",
+  "requested_start": "2019-09-08",
   "requested_end": "2026-11-30",
-  "start_utc": "2019-12-31T00:00:00Z",
+  "start_utc": "2019-09-08T17:55:00Z",
   "end_open_utc": "2026-11-30T23:55:00Z",
   "end_available_from_utc": "2026-12-01T00:00:00Z",
-  "rows": 727776,
-  "expected_from_first_observed_to_end": 727776,
+  "rows": 760393,
+  "expected_from_first_observed_to_end": 760393,
   "missing_from_first_observed_to_end": 0,
   "gap_ranges": 0,
   "missing_internal_bars": 0,
@@ -16,11 +16,19 @@
   "sources": {
     "BINANCE_VISION_DAILY": 8640,
     "BINANCE_VISION_MONTHLY": 718848,
-    "BINANCE_FAPI_20261130": 288
+    "BINANCE_FAPI_20261130": 288,
+    "BINANCE_FAPI_2019_BACKFILL": 32617
   },
   "source_status": {
     "HTTP_404": 127,
-    "OK": 113
+    "OK": 142
   },
-  "method": "Official Binance 5m futures OHLCV kline taker buy volume; sell=total-buy; delta=buy-sell. No fake subdivisions or fills. available_from=open+5m; 1000PEPE qty refers to 1000PEPE contract units."
+  "method": "Official Binance 5m futures OHLCV kline taker buy volume; sell=total-buy; delta=buy-sell. No fake subdivisions or fills. available_from=open+5m; 1000PEPE qty refers to 1000PEPE contract units.",
+  "early_archive_backfill": {
+    "rows": 32617,
+    "from_utc": "2019-09-08T17:55:00.000Z",
+    "to_utc": "2019-12-30T23:55:00.000Z",
+    "gaps": 0,
+    "source": "official Binance USD-M Klines API; original monthly archive HTTP 404"
+  }
 }

@@ -1,0 +1,2 @@
+symbol,open_time,open,high,low,close,volume,close_time,quote_volume,n_trades,taker_buy_base,taker_buy_quote,ignore
+BATUSDT,1695139200000,0.1784,0.1784,0.1775,0.1777,181383.8,1695139499999,32301.05780,300,37820.4,6728.23974,0
