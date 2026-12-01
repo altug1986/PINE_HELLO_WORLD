@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-29",
+  "symbol": "BTCUSDT",
+  "source": "Binance Vision daily metrics vs Binance USD-M statistics API",
+  "shift_minutes_comparison": {
+    "OI": {
+      "0": {
+        "paired": 288,
+        "median_relative_error": 0,
+        "exact_or_1e_8": 288,
+        "within_1e_4": 288
+      },
+      "5": {
+        "paired": 288,
+        "median_relative_error": 0.00024360904037364528,
+        "exact_or_1e_8": 0,
+        "within_1e_4": 70
+      },
+      "10": {
+        "paired": 288,
+        "median_relative_error": 0.00043982204545934536,
+        "exact_or_1e_8": 0,
+        "within_1e_4": 33
+      },
+      "-10": {
+        "paired": 288,
+        "median_relative_error": 0.0004377682306553543,
+        "exact_or_1e_8": 0,
+        "within_1e_4": 35
+      },
+      "-5": {
+        "paired": 288,
+        "median_relative_error": 0.00024295423666815416,
+        "exact_or_1e_8": 0,
+        "within_1e_4": 71
+      }
+    },
+    "global_LS": {
+      "0": {
+        "paired": 288,
+        "median_relative_error": 0.00013300722068052576,
+        "exact_or_1e_8": 0,
+        "within_1e_4": 111
+      },
+      "5": {
+        "paired": 288,
+        "median_relative_error": 0.0014112252102580253,
+        "exact_or_1e_8": 0,
+        "within_1e_4": 12
+      },
+      "10": {
+        "paired": 288,
+        "median_relative_error": 0.002481246767608268,
+        "exact_or_1e_8": 0,
+        "within_1e_4": 11
+      },
+      "-10": {
+        "paired": 288,
+        "median_relative_error": 0.002444381123396057,
+        "exact_or_1e_8": 0,
+        "within_1e_4": 8
+      },
+      "-5": {
+        "paired": 288,
+        "median_relative_error": 0.0014314297667995537,
+        "exact_or_1e_8": 0,
+        "within_1e_4": 17
+      }
+    }
+  },
+  "conclusion": "OI values match at identical timestamp on all 288 rows, not at +/- 5min. Global L/S smallest median error at identical timestamp. This validates same labels for this date only, not historical release timing or live availability."
+}
