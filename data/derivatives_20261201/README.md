@@ -5,8 +5,8 @@ Binance USD-M perpetual. Historical BTC metrics + BTC 5m/10m OI, top-trader acco
 All missing or invalid observations remain missing; audit counts and manifests are provided. Metrics timestamps are raw archive labels and must be verified for no-lookahead before backtesting; kline taker flow becomes known at bar close. Filenames describe requested end date; audit files report actual coverage.
 
 ## Coverage
-- **BTCUSDT_METRICS_AUDIT.json**: 653703 observations; 2020-09-10T00:00:00Z → 2026-11-29T23:55:00Z.
-- **BTCUSDT_OVERLAP_AUDIT.json**: 650534 observations;  → .
+- **BTCUSDT_METRICS_AUDIT.json**: 653702 observations; 2020-09-10T00:00:00Z → 2026-11-29T23:55:00Z.
+- **BTCUSDT_OVERLAP_AUDIT.json**: 650533 observations;  → .
 - **1000PEPEUSDT_TAKER_AUDIT.json**: 375930 observations; 2023-05-05T16:30:00Z → 2026-11-30T23:55:00Z.
 - **BTCUSDT_TAKER_AUDIT.json**: 760393 observations; 2019-09-08T17:55:00Z → 2026-11-30T23:55:00Z.
 - **BATUSDT_TAKER_AUDIT.json**: 715007 observations; 2020-02-13T08:05:00Z → 2026-11-30T23:55:00Z.
@@ -32,13 +32,13 @@ All missing or invalid observations remain missing; audit counts and manifests a
 - [BATUSDT_TAKER_MISSING_5m_RANGES.csv](BATUSDT_TAKER_MISSING_5m_RANGES.csv) — 58 bytes
 - [BTCUSDT_FUNDING_AUDIT.json](BTCUSDT_FUNDING_AUDIT.json) — 293 bytes
 - [BTCUSDT_FUNDING_EVENTS_20190910_20261130.csv](BTCUSDT_FUNDING_EVENTS_20190910_20261130.csv) — 770,671 bytes
-- [BTCUSDT_METRICS_5m_UTC_RAW_20200910_20261130.csv.gz](BTCUSDT_METRICS_5m_UTC_RAW_20200910_20261130.csv.gz) — 25,395,352 bytes
-- [BTCUSDT_METRICS_AUDIT.json](BTCUSDT_METRICS_AUDIT.json) — 2,553 bytes
-- [BTCUSDT_METRICS_DOWNLOAD_MANIFEST.csv](BTCUSDT_METRICS_DOWNLOAD_MANIFEST.csv) — 35,937 bytes
+- [BTCUSDT_METRICS_5m_UTC_RAW_20200910_20261130.csv.gz](BTCUSDT_METRICS_5m_UTC_RAW_20200910_20261130.csv.gz) — 27,296,026 bytes
+- [BTCUSDT_METRICS_AUDIT.json](BTCUSDT_METRICS_AUDIT.json) — 2,521 bytes
+- [BTCUSDT_METRICS_DOWNLOAD_MANIFEST.csv](BTCUSDT_METRICS_DOWNLOAD_MANIFEST.csv) — 190,917 bytes
 - [BTCUSDT_METRICS_MISSING_5m_RANGES.csv](BTCUSDT_METRICS_MISSING_5m_RANGES.csv) — 7,090 bytes
-- [BTCUSDT_OI_10m_UTC_RAW_20200910_20261130.csv.gz](BTCUSDT_OI_10m_UTC_RAW_20200910_20261130.csv.gz) — 6,474,078 bytes
-- [BTCUSDT_OI_5m_UTC_RAW_20200910_20261130.csv.gz](BTCUSDT_OI_5m_UTC_RAW_20200910_20261130.csv.gz) — 12,797,416 bytes
-- [BTCUSDT_OVERLAP_AUDIT.json](BTCUSDT_OVERLAP_AUDIT.json) — 8,465 bytes
+- [BTCUSDT_OI_10m_UTC_RAW_20200910_20261130.csv.gz](BTCUSDT_OI_10m_UTC_RAW_20200910_20261130.csv.gz) — 7,041,086 bytes
+- [BTCUSDT_OI_5m_UTC_RAW_20200910_20261130.csv.gz](BTCUSDT_OI_5m_UTC_RAW_20200910_20261130.csv.gz) — 13,876,985 bytes
+- [BTCUSDT_OVERLAP_AUDIT.json](BTCUSDT_OVERLAP_AUDIT.json) — 8,498 bytes
 - [BTCUSDT_PERP_TAKER_BUY_SELL_5m_2019_UTC.csv.gz](BTCUSDT_PERP_TAKER_BUY_SELL_5m_2019_UTC.csv.gz) — 2,924,159 bytes
 - [BTCUSDT_PERP_TAKER_BUY_SELL_5m_2020_UTC.csv.gz](BTCUSDT_PERP_TAKER_BUY_SELL_5m_2020_UTC.csv.gz) — 9,652,980 bytes
 - [BTCUSDT_PERP_TAKER_BUY_SELL_5m_2021_UTC.csv.gz](BTCUSDT_PERP_TAKER_BUY_SELL_5m_2021_UTC.csv.gz) — 9,900,817 bytes
@@ -50,11 +50,11 @@ All missing or invalid observations remain missing; audit counts and manifests a
 - [BTCUSDT_TAKER_AUDIT.json](BTCUSDT_TAKER_AUDIT.json) — 1,129 bytes
 - [BTCUSDT_TAKER_DOWNLOAD_MANIFEST.csv](BTCUSDT_TAKER_DOWNLOAD_MANIFEST.csv) — 16,078 bytes
 - [BTCUSDT_TAKER_MISSING_5m_RANGES.csv](BTCUSDT_TAKER_MISSING_5m_RANGES.csv) — 59 bytes
-- [BTCUSDT_TOP_TRADER_ACCOUNTS_5m_UTC_RAW_20200910_20261130.csv.gz](BTCUSDT_TOP_TRADER_ACCOUNTS_5m_UTC_RAW_20200910_20261130.csv.gz) — 6,745,740 bytes
-- [BTCUSDT_TOP_TRADER_POSITIONS_5m_UTC_RAW_20200910_20261130.csv.gz](BTCUSDT_TOP_TRADER_POSITIONS_5m_UTC_RAW_20200910_20261130.csv.gz) — 6,135,364 bytes
-- [BTCUSDT_global_accounts_ls_MISSING_5m_RANGES.csv](BTCUSDT_global_accounts_ls_MISSING_5m_RANGES.csv) — 7,590 bytes
-- [BTCUSDT_open_interest_qty_MISSING_5m_RANGES.csv](BTCUSDT_open_interest_qty_MISSING_5m_RANGES.csv) — 9,974 bytes
-- [BTCUSDT_open_interest_usdt_MISSING_5m_RANGES.csv](BTCUSDT_open_interest_usdt_MISSING_5m_RANGES.csv) — 9,931 bytes
+- [BTCUSDT_TOP_TRADER_ACCOUNTS_5m_UTC_RAW_20200910_20261130.csv.gz](BTCUSDT_TOP_TRADER_ACCOUNTS_5m_UTC_RAW_20200910_20261130.csv.gz) — 6,870,435 bytes
+- [BTCUSDT_TOP_TRADER_POSITIONS_5m_UTC_RAW_20200910_20261130.csv.gz](BTCUSDT_TOP_TRADER_POSITIONS_5m_UTC_RAW_20200910_20261130.csv.gz) — 6,106,719 bytes
+- [BTCUSDT_global_accounts_ls_MISSING_5m_RANGES.csv](BTCUSDT_global_accounts_ls_MISSING_5m_RANGES.csv) — 7,950 bytes
+- [BTCUSDT_open_interest_qty_MISSING_5m_RANGES.csv](BTCUSDT_open_interest_qty_MISSING_5m_RANGES.csv) — 19,199 bytes
+- [BTCUSDT_open_interest_usdt_MISSING_5m_RANGES.csv](BTCUSDT_open_interest_usdt_MISSING_5m_RANGES.csv) — 19,156 bytes
 - [BTCUSDT_taker_buy_sell_ratio_MISSING_5m_RANGES.csv](BTCUSDT_taker_buy_sell_ratio_MISSING_5m_RANGES.csv) — 7,595 bytes
-- [BTCUSDT_top_trader_accounts_ls_MISSING_5m_RANGES.csv](BTCUSDT_top_trader_accounts_ls_MISSING_5m_RANGES.csv) — 8,013 bytes
-- [BTCUSDT_top_trader_positions_ls_MISSING_5m_RANGES.csv](BTCUSDT_top_trader_positions_ls_MISSING_5m_RANGES.csv) — 7,922 bytes
+- [BTCUSDT_top_trader_accounts_ls_MISSING_5m_RANGES.csv](BTCUSDT_top_trader_accounts_ls_MISSING_5m_RANGES.csv) — 8,373 bytes
+- [BTCUSDT_top_trader_positions_ls_MISSING_5m_RANGES.csv](BTCUSDT_top_trader_positions_ls_MISSING_5m_RANGES.csv) — 8,372 bytes

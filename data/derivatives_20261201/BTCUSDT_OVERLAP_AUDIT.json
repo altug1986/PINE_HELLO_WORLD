@@ -1,278 +1,278 @@
 {
   "symbol": "BTCUSDT",
-  "row_count": 650534,
+  "row_count": 650533,
   "method": "Exact raw UTC label joined between original GitHub archive and new source-preferred archive; relative differences calculated only on finite positive paired values. Original preserved. Tolerances distinguish rounding from material differences. This is not a verification of source availability timing.",
   "fields": {
     "open_interest_qty": {
-      "compared": 650053,
-      "nonidentical_float": 4607,
-      "relative_diff_gt_1e-9": 4607,
-      "relative_diff_gt_1e-6": 4599,
-      "relative_diff_gt_0.1pct": 1332,
-      "relative_diff_gt_1pct": 19
+      "compared": 649798,
+      "nonidentical_float": 119518,
+      "relative_diff_gt_1e-9": 119518,
+      "relative_diff_gt_1e-6": 119304,
+      "relative_diff_gt_0.1pct": 26153,
+      "relative_diff_gt_1pct": 297
     },
     "open_interest_usdt": {
-      "compared": 650035,
-      "nonidentical_float": 172907,
-      "relative_diff_gt_1e-9": 4607,
-      "relative_diff_gt_1e-6": 4605,
-      "relative_diff_gt_0.1pct": 2463,
-      "relative_diff_gt_1pct": 57
+      "compared": 649780,
+      "nonidentical_float": 630449,
+      "relative_diff_gt_1e-9": 119519,
+      "relative_diff_gt_1e-6": 119412,
+      "relative_diff_gt_0.1pct": 49540,
+      "relative_diff_gt_1pct": 716
     },
     "top_trader_accounts_ls": {
-      "compared": 558308,
-      "nonidentical_float": 8039,
-      "relative_diff_gt_1e-9": 5150,
-      "relative_diff_gt_1e-6": 5148,
-      "relative_diff_gt_0.1pct": 3528,
-      "relative_diff_gt_1pct": 289
+      "compared": 558296,
+      "nonidentical_float": 196021,
+      "relative_diff_gt_1e-9": 120035,
+      "relative_diff_gt_1e-6": 119989,
+      "relative_diff_gt_0.1pct": 73981,
+      "relative_diff_gt_1pct": 5585
     },
     "top_trader_positions_ls": {
-      "compared": 558342,
-      "nonidentical_float": 7681,
-      "relative_diff_gt_1e-9": 5144,
-      "relative_diff_gt_1e-6": 5144,
-      "relative_diff_gt_0.1pct": 2567,
-      "relative_diff_gt_1pct": 148
+      "compared": 558329,
+      "nonidentical_float": 188347,
+      "relative_diff_gt_1e-9": 120025,
+      "relative_diff_gt_1e-6": 119960,
+      "relative_diff_gt_0.1pct": 50243,
+      "relative_diff_gt_1pct": 2076
     },
     "global_accounts_ls": {
-      "compared": 644737,
-      "nonidentical_float": 93522,
-      "relative_diff_gt_1e-9": 5157,
-      "relative_diff_gt_1e-6": 5157,
-      "relative_diff_gt_0.1pct": 3897,
-      "relative_diff_gt_1pct": 459
+      "compared": 644726,
+      "nonidentical_float": 281551,
+      "relative_diff_gt_1e-9": 120065,
+      "relative_diff_gt_1e-6": 120024,
+      "relative_diff_gt_0.1pct": 83196,
+      "relative_diff_gt_1pct": 7738
     },
     "taker_buy_sell_ratio": {
-      "compared": 613262,
-      "nonidentical_float": 30786,
-      "relative_diff_gt_1e-9": 5181,
-      "relative_diff_gt_1e-6": 5181,
-      "relative_diff_gt_0.1pct": 5174,
-      "relative_diff_gt_1pct": 5113
+      "compared": 613261,
+      "nonidentical_float": 178208,
+      "relative_diff_gt_1e-9": 120093,
+      "relative_diff_gt_1e-6": 120093,
+      "relative_diff_gt_0.1pct": 119952,
+      "relative_diff_gt_1pct": 118642
     }
   },
   "material_samples": {
     "open_interest_qty": [
       {
-        "raw_utc": "2024-06-12 12:30:00",
-        "legacy": 82412.58,
-        "new": 83338.908,
-        "relative_diff": 0.01111519243808659,
-        "new_source": "BINANCE_VISION:2024-06-12"
+        "raw_utc": "2024-04-28 22:30:00",
+        "legacy": 66472.087,
+        "new": 67183.551,
+        "relative_diff": 0.010589854055198826,
+        "new_source": "BINANCE_VISION:2024-04-28"
       },
       {
-        "raw_utc": "2024-06-12 19:25:00",
-        "legacy": 82488.486,
-        "new": 83481.157,
-        "relative_diff": 0.011890958818407392,
-        "new_source": "BINANCE_VISION:2024-06-12"
+        "raw_utc": "2024-04-30 16:10:00",
+        "legacy": 72388.249,
+        "new": 73291.363,
+        "relative_diff": 0.012322243208930382,
+        "new_source": "BINANCE_VISION:2024-04-30"
       },
       {
-        "raw_utc": "2024-06-21 21:15:00",
-        "legacy": 76691.664,
-        "new": 77552.675,
-        "relative_diff": 0.011102273390311793,
-        "new_source": "BINANCE_VISION:2024-06-21"
+        "raw_utc": "2024-05-01 07:05:00",
+        "legacy": 71737.831,
+        "new": 73495.638,
+        "relative_diff": 0.023917160906882673,
+        "new_source": "BINANCE_VISION:2024-05-01"
       },
       {
-        "raw_utc": "2024-07-10 04:05:00",
-        "legacy": 81150.168,
-        "new": 82427.13,
-        "relative_diff": 0.015492010943484257,
-        "new_source": "BINANCE_VISION:2024-07-10"
+        "raw_utc": "2024-05-01 07:25:00",
+        "legacy": 71109.67,
+        "new": 72095.219,
+        "relative_diff": 0.013670102035476155,
+        "new_source": "BINANCE_VISION:2024-05-01"
       },
       {
-        "raw_utc": "2024-07-11 11:50:00",
-        "legacy": 81804.366,
-        "new": 80963.094,
-        "relative_diff": 0.010283949881110224,
-        "new_source": "BINANCE_VISION:2024-07-11"
+        "raw_utc": "2024-05-01 08:20:00",
+        "legacy": 70878.612,
+        "new": 71608.471,
+        "relative_diff": 0.01019235559435435,
+        "new_source": "BINANCE_VISION:2024-05-01"
       }
     ],
     "open_interest_usdt": [
       {
-        "raw_utc": "2024-06-12 18:00:00",
-        "legacy": 5784842975.69,
-        "new": 5844465757.7397,
-        "relative_diff": 0.010201579497791319,
-        "new_source": "BINANCE_VISION:2024-06-12"
+        "raw_utc": "2024-04-27 00:40:00",
+        "legacy": 4203462786.93,
+        "new": 4254803759.5722713,
+        "relative_diff": 0.0120665900340919,
+        "new_source": "BINANCE_VISION:2024-04-27"
       },
       {
-        "raw_utc": "2024-06-12 18:45:00",
-        "legacy": 5758236024.39,
-        "new": 5821022039.000088,
-        "relative_diff": 0.01078608089600577,
-        "new_source": "BINANCE_VISION:2024-06-12"
+        "raw_utc": "2024-04-28 22:30:00",
+        "legacy": 4199879284.09,
+        "new": 4263615950.2722,
+        "relative_diff": 0.014948969824106893,
+        "new_source": "BINANCE_VISION:2024-04-28"
       },
       {
-        "raw_utc": "2024-06-12 19:25:00",
-        "legacy": 5652414531.42,
-        "new": 5745835387.722905,
-        "relative_diff": 0.01625888143306662,
-        "new_source": "BINANCE_VISION:2024-06-12"
+        "raw_utc": "2024-04-30 02:00:00",
+        "legacy": 4222380971.76,
+        "new": 4277993344.092,
+        "relative_diff": 0.01299963975138055,
+        "new_source": "BINANCE_VISION:2024-04-30"
       },
       {
-        "raw_utc": "2024-06-12 19:45:00",
-        "legacy": 5454533751.95,
-        "new": 5558346286.304723,
-        "relative_diff": 0.018676874200966562,
-        "new_source": "BINANCE_VISION:2024-06-12"
+        "raw_utc": "2024-04-30 16:10:00",
+        "legacy": 4394408282.62,
+        "new": 4451416243.246173,
+        "relative_diff": 0.012806701847455238,
+        "new_source": "BINANCE_VISION:2024-04-30"
       },
       {
-        "raw_utc": "2024-06-21 09:20:00",
-        "legacy": 4937925379.09,
-        "new": 4883284101.718706,
-        "relative_diff": 0.011065634487446173,
-        "new_source": "BINANCE_VISION:2024-06-21"
+        "raw_utc": "2024-04-30 19:55:00",
+        "legacy": 4367410088.66,
+        "new": 4419354219.18,
+        "relative_diff": 0.011753783006250754,
+        "new_source": "BINANCE_VISION:2024-04-30"
       }
     ],
     "top_trader_accounts_ls": [
       {
-        "raw_utc": "2024-06-12 00:10:00",
-        "legacy": 2.12275557,
-        "new": 2.09582622,
-        "relative_diff": 0.012686034313408789,
-        "new_source": "BINANCE_VISION:2024-06-12"
+        "raw_utc": "2024-04-26 00:30:00",
+        "legacy": 1.65893749,
+        "new": 1.61990593,
+        "relative_diff": 0.023528047461269904,
+        "new_source": "BINANCE_VISION:2024-04-26"
       },
       {
-        "raw_utc": "2024-06-12 01:20:00",
-        "legacy": 2.13721904,
-        "new": 2.06792319,
-        "relative_diff": 0.032423372945432884,
-        "new_source": "BINANCE_VISION:2024-06-12"
+        "raw_utc": "2024-04-26 01:10:00",
+        "legacy": 1.69871532,
+        "new": 1.65579246,
+        "relative_diff": 0.02526783593144966,
+        "new_source": "BINANCE_VISION:2024-04-26"
       },
       {
-        "raw_utc": "2024-06-12 01:50:00",
-        "legacy": 2.02283955,
-        "new": 2.12424809,
-        "relative_diff": 0.04773855769360724,
-        "new_source": "BINANCE_VISION:2024-06-12"
+        "raw_utc": "2024-04-26 04:15:00",
+        "legacy": 1.66183196,
+        "new": 1.71171657,
+        "relative_diff": 0.029143031547565205,
+        "new_source": "BINANCE_VISION:2024-04-26"
       },
       {
-        "raw_utc": "2024-06-12 02:10:00",
-        "legacy": 1.96165627,
-        "new": 2.03615561,
-        "relative_diff": 0.03658823502197841,
-        "new_source": "BINANCE_VISION:2024-06-12"
+        "raw_utc": "2024-04-26 13:15:00",
+        "legacy": 1.74918222,
+        "new": 1.72119446,
+        "relative_diff": 0.01600048278560711,
+        "new_source": "BINANCE_VISION:2024-04-26"
       },
       {
-        "raw_utc": "2024-06-12 10:05:00",
-        "legacy": 1.94035166,
-        "new": 1.96130072,
-        "relative_diff": 0.010681207520282858,
-        "new_source": "BINANCE_VISION:2024-06-12"
+        "raw_utc": "2024-04-26 13:50:00",
+        "legacy": 1.72947817,
+        "new": 1.74929418,
+        "relative_diff": 0.011328003160680496,
+        "new_source": "BINANCE_VISION:2024-04-26"
       }
     ],
     "top_trader_positions_ls": [
       {
-        "raw_utc": "2024-06-12 01:50:00",
-        "legacy": 1.38055,
-        "new": 1.402464,
-        "relative_diff": 0.01562535651539005,
-        "new_source": "BINANCE_VISION:2024-06-12"
+        "raw_utc": "2024-04-30 02:00:00",
+        "legacy": 1.217185,
+        "new": 1.204946,
+        "relative_diff": 0.010055168277624099,
+        "new_source": "BINANCE_VISION:2024-04-30"
       },
       {
-        "raw_utc": "2024-06-12 13:25:00",
-        "legacy": 1.331184,
-        "new": 1.348017,
-        "relative_diff": 0.01248723124411643,
-        "new_source": "BINANCE_VISION:2024-06-12"
+        "raw_utc": "2024-05-01 07:05:00",
+        "legacy": 1.305955,
+        "new": 1.338536,
+        "relative_diff": 0.024340772306460173,
+        "new_source": "BINANCE_VISION:2024-05-01"
       },
       {
-        "raw_utc": "2024-06-12 18:00:00",
-        "legacy": 1.326018,
-        "new": 1.311933,
-        "relative_diff": 0.010622027755279267,
-        "new_source": "BINANCE_VISION:2024-06-12"
+        "raw_utc": "2024-05-01 08:20:00",
+        "legacy": 1.395934,
+        "new": 1.351815,
+        "relative_diff": 0.03160536243117513,
+        "new_source": "BINANCE_VISION:2024-05-01"
       },
       {
-        "raw_utc": "2024-06-12 18:05:00",
-        "legacy": 1.308952,
-        "new": 1.326018,
-        "relative_diff": 0.012870111868768016,
-        "new_source": "BINANCE_VISION:2024-06-12"
+        "raw_utc": "2024-05-01 13:05:00",
+        "legacy": 1.344262,
+        "new": 1.330793,
+        "relative_diff": 0.010019624150649333,
+        "new_source": "BINANCE_VISION:2024-05-01"
       },
       {
-        "raw_utc": "2024-06-21 03:25:00",
-        "legacy": 1.444624,
-        "new": 1.425536,
-        "relative_diff": 0.013213126737476323,
-        "new_source": "BINANCE_VISION:2024-06-21"
+        "raw_utc": "2024-05-01 13:30:00",
+        "legacy": 1.361397,
+        "new": 1.34362,
+        "relative_diff": 0.01305791036707142,
+        "new_source": "BINANCE_VISION:2024-05-01"
       }
     ],
     "global_accounts_ls": [
       {
-        "raw_utc": "2024-06-12 01:20:00",
-        "legacy": 2.11872979,
-        "new": 2.08726355,
-        "relative_diff": 0.014851464376682177,
-        "new_source": "BINANCE_VISION:2024-06-12"
+        "raw_utc": "2024-04-26 00:30:00",
+        "legacy": 1.69939797,
+        "new": 1.68118936,
+        "relative_diff": 0.010714741526965487,
+        "new_source": "BINANCE_VISION:2024-04-26"
       },
       {
-        "raw_utc": "2024-06-12 01:40:00",
-        "legacy": 2.08890235,
-        "new": 2.11171858,
-        "relative_diff": 0.010804578894219732,
-        "new_source": "BINANCE_VISION:2024-06-12"
+        "raw_utc": "2024-04-26 01:10:00",
+        "legacy": 1.72041899,
+        "new": 1.68856616,
+        "relative_diff": 0.018514577079854284,
+        "new_source": "BINANCE_VISION:2024-04-26"
       },
       {
-        "raw_utc": "2024-06-12 02:05:00",
-        "legacy": 2.11768558,
-        "new": 2.0958993,
-        "relative_diff": 0.010287778415150618,
-        "new_source": "BINANCE_VISION:2024-06-12"
+        "raw_utc": "2024-04-26 02:05:00",
+        "legacy": 1.73430676,
+        "new": 1.75271229,
+        "relative_diff": 0.01050117016067715,
+        "new_source": "BINANCE_VISION:2024-04-26"
       },
       {
-        "raw_utc": "2024-06-12 02:10:00",
-        "legacy": 2.07131402,
-        "new": 2.11768558,
-        "relative_diff": 0.02189728278737199,
-        "new_source": "BINANCE_VISION:2024-06-12"
+        "raw_utc": "2024-04-26 04:15:00",
+        "legacy": 1.7008487,
+        "new": 1.73100187,
+        "relative_diff": 0.017419490136079373,
+        "new_source": "BINANCE_VISION:2024-04-26"
       },
       {
-        "raw_utc": "2024-06-12 09:50:00",
-        "legacy": 2.11495565,
-        "new": 2.08811562,
-        "relative_diff": 0.012690587625324547,
-        "new_source": "BINANCE_VISION:2024-06-12"
+        "raw_utc": "2024-04-26 13:15:00",
+        "legacy": 1.78825584,
+        "new": 1.7657208,
+        "relative_diff": 0.012601686792198566,
+        "new_source": "BINANCE_VISION:2024-04-26"
       }
     ],
     "taker_buy_sell_ratio": [
       {
-        "raw_utc": "2024-06-12 00:00:00",
-        "legacy": 0.925161,
-        "new": 0.735637,
-        "relative_diff": 0.20485515494059955,
-        "new_source": "BINANCE_VISION:2024-06-12"
+        "raw_utc": "2024-04-26 00:00:00",
+        "legacy": 0.693347,
+        "new": 1.732136,
+        "relative_diff": 0.5997156112453064,
+        "new_source": "BINANCE_VISION:2024-04-26"
       },
       {
-        "raw_utc": "2024-06-12 00:05:00",
-        "legacy": 1.330676,
-        "new": 0.925161,
-        "relative_diff": 0.3047436040027775,
-        "new_source": "BINANCE_VISION:2024-06-12"
+        "raw_utc": "2024-04-26 00:05:00",
+        "legacy": 0.94241,
+        "new": 0.693347,
+        "relative_diff": 0.2642830615125051,
+        "new_source": "BINANCE_VISION:2024-04-26"
       },
       {
-        "raw_utc": "2024-06-12 00:10:00",
-        "legacy": 1.493083,
-        "new": 1.330676,
-        "relative_diff": 0.10877292153215862,
-        "new_source": "BINANCE_VISION:2024-06-12"
+        "raw_utc": "2024-04-26 00:10:00",
+        "legacy": 0.511721,
+        "new": 0.94241,
+        "relative_diff": 0.4570080962638342,
+        "new_source": "BINANCE_VISION:2024-04-26"
       },
       {
-        "raw_utc": "2024-06-12 00:15:00",
-        "legacy": 0.678167,
-        "new": 1.493083,
-        "relative_diff": 0.5457941721927047,
-        "new_source": "BINANCE_VISION:2024-06-12"
+        "raw_utc": "2024-04-26 00:15:00",
+        "legacy": 1.169762,
+        "new": 0.511721,
+        "relative_diff": 0.562542636878271,
+        "new_source": "BINANCE_VISION:2024-04-26"
       },
       {
-        "raw_utc": "2024-06-12 00:20:00",
-        "legacy": 0.742619,
-        "new": 0.678167,
-        "relative_diff": 0.08679013060533068,
-        "new_source": "BINANCE_VISION:2024-06-12"
+        "raw_utc": "2024-04-26 00:20:00",
+        "legacy": 0.514171,
+        "new": 1.169762,
+        "relative_diff": 0.5604481937351358,
+        "new_source": "BINANCE_VISION:2024-04-26"
       }
     ]
   }
