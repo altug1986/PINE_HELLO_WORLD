@@ -1,0 +1,66 @@
+name: CYBORG final taker source repair 20261201
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/derivatives_taker_repair_20261201.yml']
+permissions:
+  contents: write
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /tools/data_archive/complete_derivatives_20261201.py
+            /data/derivatives_20261201/
+          sparse-checkout-cone-mode: false
+      - name: Repair the verified single BAT source gap
+        run: |
+          python3 - <<'PY'
+          import csv,gzip,json,os
+          from pathlib import Path
+          from decimal import Decimal as D
+          from datetime import datetime,timezone
+          out=Path('data/derivatives_20261201')
+          p=out/'BATUSDT_PERP_TAKER_BUY_SELL_5m_2023_UTC.csv.gz'
+          with open(out/'inputs/BATUSDT_FAPI_5m_GAP_20230919.csv',newline='') as f:
+              raw=next(csv.DictReader(f))
+          t=int(raw['open_time']); assert t==1695139200000 and int(raw['close_time'])==t+299999
+          def iso(t): return datetime.fromtimestamp(t/1000,timezone.utc).isoformat(timespec='seconds').replace('+00:00','Z')
+          total,qtotal,buy,bq=map(D,[raw['volume'],raw['quote_volume'],raw['taker_buy_base'],raw['taker_buy_quote']])
+          assert 0<=buy<=total and 0<=bq<=qtotal
+          v=[iso(t),str(t),iso(t+300000),raw['close'],raw['volume'],raw['quote_volume'],raw['taker_buy_base'],raw['taker_buy_quote'],str(total-buy),str(qtotal-bq),str(buy/total) if total else '',str(buy/(total-buy)) if total>buy else '',str(2*buy-total),str(2*bq-qtotal),'BINANCE_FAPI_20230919_REPAIR']
+          with gzip.open(p,'rt',newline='') as f:
+              r=csv.reader(f); header=next(r);rows=list(r)
+          if not any(int(r[1])==t for r in rows):
+              rows.append(v);rows.sort(key=lambda r:int(r[1]))
+              assert len(rows)==365*288
+              assert all(int(b[1])-int(a[1])==300000 for a,b in zip(rows,rows[1:]))
+              tmp=p.with_suffix('.tmp.gz')
+              with gzip.open(tmp,'wt',newline='') as f:
+                  w=csv.writer(f);w.writerow(header);w.writerows(rows)
+              os.replace(tmp,p)
+              audit=out/'BATUSDT_TAKER_AUDIT.json';a=json.loads(audit.read_text())
+              a['rows']+=1;a['missing_from_first_observed_to_end']=a['expected_from_first_observed_to_end']-a['rows'];a['gap_ranges']=0;a['missing_internal_bars']=0
+              a['sources']['BINANCE_FAPI_20230919_REPAIR']=1;a['source_status']['OK']+=1
+              a['api_gap_repair']={'open_time_utc':iso(t),'rows_added':1,'source':'Binance official USD-M 5m kline API'}
+              assert a['missing_from_first_observed_to_end']==0
+              audit.write_text(json.dumps(a,indent=2,ensure_ascii=False)+'\n')
+              (out/'BATUSDT_TAKER_MISSING_5m_RANGES.csv').write_text('first_missing_open_utc,last_missing_open_utc,missing_bars\n')
+              with open(out/'BATUSDT_TAKER_DOWNLOAD_MANIFEST.csv','a',newline='') as f: csv.writer(f).writerow([iso(t),'api_gap','OK',1,''])
+          print('BAT 2023 rows:',len(rows),'all 5m intervals validated')
+          PY
+          python3 tools/data_archive/complete_derivatives_20261201.py summary
+      - name: Publish repaired archives and refreshed index
+        run: |
+          git config user.name "cyborg-data-bot"
+          git config user.email "cyborg-data-bot@users.noreply.github.com"
+          git add --sparse data/derivatives_20261201/
+          git commit -m "data: repair single BAT 5m source gap and refresh BTC BAT PEPE archive index" || exit 0
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
