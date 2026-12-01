@@ -1,0 +1,76 @@
+name: CYBORG BTC direct-source full archive 20261201
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/derivatives_btc_fullraw_20261201.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /tools/data_archive/complete_derivatives_20261201.py
+            /data/BTCUSDT_OI_5m_UTC_20200910_THROUGH_20261119.csv.gz
+            /data/derivatives_20261201/
+          sparse-checkout-cone-mode: false
+      - name: Rebuild all BTC source days without legacy mixing
+        run: CYBORG_FORCE_RAW=1 python3 -u tools/data_archive/complete_derivatives_20261201.py metrics
+      - name: Compare historical overlapping raw labels and quantities
+        run: |
+          python3 - <<'PY'
+          import csv,gzip,json,math
+          from pathlib import Path
+          from collections import Counter
+          out=Path('data/derivatives_20261201')
+          a=Path('data/BTCUSDT_OI_5m_UTC_20200910_THROUGH_20261119.csv.gz')
+          b=out/'BTCUSDT_METRICS_5m_UTC_RAW_20200910_20261130.csv.gz'
+          oldnames=['open_interest_qty','open_interest_usdt','count_toptrader_long_short_ratio','sum_toptrader_long_short_ratio','count_long_short_ratio','sum_taker_long_short_vol_ratio']
+          newnames=['open_interest_qty','open_interest_usdt','top_trader_accounts_ls','top_trader_positions_ls','global_accounts_ls','taker_buy_sell_ratio']
+          def key(s):return s[:19].replace('T',' ')
+          def num(s):
+              try:
+                  v=float(s)
+                  return v if math.isfinite(v) else None
+              except Exception:return None
+          nd={}
+          with gzip.open(b,'rt',newline='') as f:
+              for r in csv.DictReader(f):nd[key(r['archive_create_time_utc_RAW'])]=tuple(num(r[n]) for n in newnames)+(r['source'],)
+          st={n:Counter() for n in newnames};samples={n:[] for n in newnames};overlaps=0
+          with gzip.open(a,'rt',newline='') as f:
+              dr=csv.DictReader(f)
+              for r in dr:
+                  t=key(r.get('source_create_time_utc',''));row=nd.get(t)
+                  if not row: continue
+                  overlaps+=1
+                  for i,(old,n) in enumerate(zip(oldnames,newnames)):
+                      x=num(r.get(old,''));y=row[i]
+                      if x is None or y is None or x<=0 or y<=0:continue
+                      s=st[n];s['compared']+=1
+                      rel=abs(x-y)/max(abs(x),abs(y),1e-30)
+                      if rel>0:s['nonidentical_float']+=1
+                      if rel>1e-9:s['relative_diff_gt_1e-9']+=1
+                      if rel>1e-6:s['relative_diff_gt_1e-6']+=1
+                      if rel>1e-3:s['relative_diff_gt_0.1pct']+=1
+                      if rel>0.01:
+                          s['relative_diff_gt_1pct']+=1
+                          if len(samples[n])<5:samples[n].append({'raw_utc':t,'legacy':x,'new':y,'relative_diff':rel,'new_source':row[-1]})
+          report={'symbol':'BTCUSDT','row_count':overlaps,'method':'Exact raw UTC label joined between original GitHub archive and new source-preferred archive; relative differences calculated only on finite positive paired values. Original preserved. Tolerances distinguish rounding from material differences. This is not a verification of source availability timing.','fields':{n:dict(st[n]) for n in newnames},'material_samples':samples}
+          (out/'BTCUSDT_OVERLAP_AUDIT.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
+          print(json.dumps(report,indent=2,ensure_ascii=False))
+          PY
+          python3 tools/data_archive/complete_derivatives_20261201.py summary
+      - name: Publish overlap quality report
+        run: |
+          git config user.name "cyborg-data-bot"
+          git config user.email "cyborg-data-bot@users.noreply.github.com"
+          git add --sparse data/derivatives_20261201/
+          git commit -m "data: replace hybrid BTC metrics with fully direct Binance archive, retain original legacy file and audit" || exit 0
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
