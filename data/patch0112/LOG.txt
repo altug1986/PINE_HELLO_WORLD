@@ -1,0 +1,14 @@
+SUSHIUSDT 2026-11-30 kline YOK (HTTP Error 404: Not Found)
+SUSHIUSDT 1m 1440 satır, son 2026-11-29 23:59:00
+XMRUSDT 2026-11-30 kline YOK (HTTP Error 404: Not Found)
+XMRUSDT 1m 1440 satır, son 2026-11-29 23:59:00
+BTCDOMUSDT 2026-11-30 kline YOK (HTTP Error 404: Not Found)
+BTCDOMUSDT 1m 1440 satır, son 2026-11-29 23:59:00
+BTCUSDT 2026-11-30 kline YOK (HTTP Error 404: Not Found)
+BTCUSDT 1m 1440 satır, son 2026-11-29 23:59:00
+SUSHIUSDT 2026-11-30 metrics YOK (HTTP Error 404: Not Found)
+SUSHIUSDT metrics 288 satır
+XMRUSDT 2026-11-30 metrics YOK (HTTP Error 404: Not Found)
+XMRUSDT metrics 288 satır
+BTCUSDT 2026-11-30 metrics YOK (HTTP Error 404: Not Found)
+BTCUSDT metrics 288 satır
