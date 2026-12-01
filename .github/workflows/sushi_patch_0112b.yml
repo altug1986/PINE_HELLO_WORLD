@@ -1,0 +1,75 @@
+name: sushi-patch-0112b
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/sushi_patch_0112b.yml']
+permissions:
+  contents: write
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: '.github', sparse-checkout-cone-mode: false}
+      - name: daily 30 Kas + REST son dakika
+        run: |
+          mkdir -p data/patch0112b
+          python3 - <<'PY'
+          import io, zipfile, urllib.request, datetime as dt, gzip, csv, time, json
+          log=[]
+          def get(u):
+            r=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+            return urllib.request.urlopen(r,timeout=60).read()
+          def zipget(u):
+            err=None
+            for k in range(3):
+              try: return zipfile.ZipFile(io.BytesIO(get(u)))
+              except Exception as e: err=e; time.sleep(5)
+            raise err
+          HOSTS=['https://fapi.binance.com','https://fapi1.binance.com','https://fapi2.binance.com','https://fapi3.binance.com','https://fapi4.binance.com']
+          def rest(path):
+            for h in HOSTS:
+              try: return json.loads(get(h+path)),h
+              except Exception as e: log.append(f'  {h}{path[:40]} HATA {e}')
+            return None,None
+          now=int(time.time()*1000)
+          for s in ['SUSHIUSDT','XMRUSDT','BTCDOMUSDT','BTCUSDT']:
+            rows=[]
+            try:
+              z=zipget(f'https://data.binance.vision/data/futures/um/daily/klines/{s}/1m/{s}-1m-2026-11-30.zip')
+              rows=[l.split(',') for l in z.read(z.namelist()[0]).decode().splitlines() if l[:1].isdigit()]
+              log.append(f'{s} 30 Kas daily {len(rows)}')
+            except Exception as e: log.append(f'{s} 30 Kas daily YOK ({e})')
+            st=int(rows[-1][0])+60000 if rows else int(dt.datetime(2026,11,30,tzinfo=dt.timezone.utc).timestamp()*1000)
+            while st<now-60000:
+              js,h=rest(f'/fapi/v1/klines?symbol={s}&interval=1m&startTime={st}&limit=1500')
+              if not js: break
+              js=[r for r in js if r[6]<now]  # yalnız kapanmış barlar
+              if not js: break
+              rows+=[[str(x) for x in r] for r in js]; st=int(js[-1][0])+60000
+              if len(js)<1400: break
+            if rows:
+              with gzip.open(f'data/patch0112b/{s}_1m.csv.gz','wt',newline='') as f:
+                w=csv.writer(f); w.writerow(['time','open','high','low','close','volume','quote_volume','trades','taker_buy_base','taker_buy_quote'])
+                for r in rows: w.writerow([r[0],r[1],r[2],r[3],r[4],r[5],r[7],r[8],r[9],r[10]])
+              log.append(f'{s} 1m toplam {len(rows)}, son {dt.datetime.utcfromtimestamp(int(rows[-1][0])/1000)} UTC')
+          for s in ['SUSHIUSDT','XMRUSDT','BTCUSDT']:
+            try:
+              z=zipget(f'https://data.binance.vision/data/futures/um/daily/metrics/{s}/{s}-metrics-2026-11-30.zip')
+              open(f'data/patch0112b/{s}_metrics_daily.csv','w').write(z.read(z.namelist()[0]).decode()); log.append(f'{s} metrics 30 Kas OK')
+            except Exception as e: log.append(f'{s} metrics 30 Kas YOK ({e})')
+            out={}
+            for k,p in [('oi','openInterestHist'),('top_acc','topLongShortAccountRatio'),('top_pos','topLongShortPositionRatio'),('glob','globalLongShortAccountRatio'),('taker','takerlongshortRatio')]:
+              js,h=rest(f'/futures/data/{p}?symbol={s}&period=5m&limit=500')
+              if js: out[k]=js
+            if out:
+              json.dump(out,open(f'data/patch0112b/{s}_metrics_rest.json','w')); log.append(f'{s} metrics REST {list(out)}')
+          open('data/patch0112b/LOG.txt','w').write('\n'.join(log)+'\n'); print('\n'.join(log))
+          PY
+      - name: commit
+        run: |
+          git config user.name "ohlc-bot"; git config user.email "ohlc-bot@users.noreply.github.com"
+          git add --sparse data/patch0112b || true
+          git commit -m "data: SUSHI/XMR/BTCDOM/BTC 1m 30 Kas + 1 Ara son dakika" || echo nothing
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 15; done
