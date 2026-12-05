@@ -1,0 +1,6 @@
+ZECUSDT_SPOT_1m 93600 eksik 0
+ZECUSDT_metrics 18720 eksik 0
+BTCUSDT_metrics 18720 eksik 0
+SUSHIUSDT_metrics 18720 eksik 0
+XMRUSDT_metrics 18720 eksik 0
+SUSHIUSDT_1m 93600 eksik 0
