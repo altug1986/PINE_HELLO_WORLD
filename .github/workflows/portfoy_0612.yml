@@ -1,0 +1,53 @@
+name: portfoy-0612
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/portfoy_0612.yml']
+permissions:
+  contents: write
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: '.github', sparse-checkout-cone-mode: false}
+      - name: ZEC spot 1m + metrics (ZEC/BTC/SUSHI/XMR) + SUSHI 1m, 5 Ara
+        run: |
+          mkdir -p data/patch0612
+          python3 - <<'PY'
+          import io, zipfile, urllib.request, gzip, time, datetime as dt
+          def rd(u):
+            for k in range(3):
+              try: return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=60).read()
+              except Exception as e:
+                if '404' in str(e): return None
+                time.sleep(5)
+          D=[(dt.date(2026,12,5)+dt.timedelta(d)).isoformat() for d in range(1)]
+          log=[]
+          def grab(name,urls,hdr_keep=False):
+            out=[]; hdr=None; miss=0
+            for u in urls:
+              b=rd(u)
+              if not b: miss+=1; continue
+              z=zipfile.ZipFile(io.BytesIO(b)); L=z.read(z.namelist()[0]).decode().splitlines()
+              if L and not L[0][:1].isdigit(): hdr=L[0]; L=L[1:]
+              out+=L
+            with gzip.open(f'data/patch0612/{name}.csv.gz','wt') as f: f.write(((hdr+'\n') if hdr else '')+'\n'.join(out)+'\n')
+            log.append(f'{name} {len(out)} eksik {miss}')
+          grab('ZECUSDT_SPOT_1m',[f'https://data.binance.vision/data/spot/daily/klines/ZECUSDT/1m/ZECUSDT-1m-{d}.zip' for d in D])
+          for s in ['ZECUSDT','BTCUSDT','SUSHIUSDT','XMRUSDT']:
+            grab(f'{s}_metrics',[f'https://data.binance.vision/data/futures/um/daily/metrics/{s}/{s}-metrics-{d}.zip' for d in D])
+          for s in ['XMRUSDT','DOGEUSDT','1000PEPEUSDT','BATUSDT','LTCUSDT','ETCUSDT','ADAUSDT','BTCDOMUSDT','BTCUSDT','ZECUSDT','ETHUSDT','BNBUSDT','SOLUSDT','XRPUSDT','TRXUSDT','LINKUSDT']:
+            grab(f'{s}_1m',[f'https://data.binance.vision/data/futures/um/daily/klines/{s}/1m/{s}-1m-{d}.zip' for d in D])
+          for s in ['1000PEPEUSDT','BATUSDT','DOGEUSDT','BTCDOMUSDT','LTCUSDT','ETCUSDT','ADAUSDT']:
+            grab(f'{s}_metrics',[f'https://data.binance.vision/data/futures/um/daily/metrics/{s}/{s}-metrics-{d}.zip' for d in D])
+          grab('SUSHIUSDT_1m',[f'https://data.binance.vision/data/futures/um/daily/klines/SUSHIUSDT/1m/SUSHIUSDT-1m-{d}.zip' for d in D])
+          open('data/patch0612/LOG.txt','w').write('\n'.join(log)+'\n'); print('\n'.join(log))
+          PY
+      - name: commit
+        run: |
+          git config user.name "ohlc-bot"; git config user.email "ohlc-bot@users.noreply.github.com"
+          git add --sparse data/patch0612 || true
+          git commit -m "data: ZEC spot 1m + metrics + SUSHI 1m (5 Ara)" || echo nothing
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 15; done
