@@ -1,0 +1,55 @@
+name: ada-oi-balina
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/ada_oi.yml']
+permissions:
+  contents: write
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: '.github', sparse-checkout-cone-mode: false}
+      - name: download
+        run: |
+          mkdir -p data
+          python3 - <<'PY'
+          import io, zipfile, urllib.request, urllib.error, datetime as dt, gzip, csv, concurrent.futures as cf
+          S='ADAUSDT'; END=dt.date(2026,12,4)
+          def fetch(u):
+            for k in range(3):
+              try:
+                z=zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(u,timeout=90).read()))
+                return 'OK',z.read(z.namelist()[0]).decode().splitlines()
+              except urllib.error.HTTPError as e: return f'HTTP_{e.code}',[]
+              except Exception: pass
+            return 'ERROR',[]
+          days=[]; d=dt.date(2020,7,1)
+          while d<=END: days.append(d); d+=dt.timedelta(days=1)
+          def met(day):
+            st,ls=fetch(f'https://data.binance.vision/data/futures/um/daily/metrics/{S}/{S}-metrics-{day}.zip')
+            return day,st,[l.split(',') for l in ls if l[:1].isdigit()]
+          with cf.ThreadPoolExecutor(16) as ex: res=list(ex.map(met,days))
+          M={}; man=[]
+          for day,st,rows in res:
+            for r in rows:
+              t=dt.datetime.strptime(r[0][:19],'%Y-%m-%d %H:%M:%S').replace(tzinfo=dt.timezone.utc); M[t]=r
+            man.append(f'{day},{st},{len(rows)}')
+          ks=sorted(M); first=ks[0].date()
+          fn=f'data/{S}_METRICS_5m_UTC_{first:%Y%m%d}_THROUGH_{END:%Y%m%d}.csv.gz'
+          with gzip.open(fn,'wt',newline='') as f:
+            w=csv.writer(f); w.writerow(['timestamp_utc','timestamp_ms','open_interest_ada','open_interest_usdt','top_trader_accounts_ls','top_trader_positions_ls','global_accounts_ls','taker_long_short_vol_ratio'])
+            for t in ks:
+              r=M[t]; w.writerow([t.strftime('%Y-%m-%dT%H:%M:%SZ'),int(t.timestamp()*1000)]+r[2:8])
+          ok=sum(1 for x in man if ',OK,' in x and not x.endswith(',0'))
+          open(f'data/{S}_METRICS_LOG.txt','w').write(f'{fn} {len(ks)} satır · ilk {ks[0]} son {ks[-1]} · dolu gün {ok}/{len(days)}\n'+'\n'.join(man)+'\n')
+          print(fn,len(ks),ks[0],ks[-1],ok,len(days))
+          PY
+      - name: commit
+        run: |
+          git config user.name "ohlc-bot"; git config user.email "ohlc-bot@users.noreply.github.com"
+          git add --sparse data/ADAUSDT_METRICS_*
+          git commit -m "data: ADAUSDT metrics 5m (OI, top trader hesap/pozisyon L/S, global L/S, taker oranı)" || echo nothing
+          git pull --rebase origin main && git push
