@@ -1,0 +1,57 @@
+name: ada-basis
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/ada_basis.yml']
+permissions:
+  contents: write
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: '.github', sparse-checkout-cone-mode: false}
+      - name: download
+        run: |
+          mkdir -p data
+          python3 - <<'PY'
+          import io, zipfile, urllib.request, datetime as dt, gzip, csv, concurrent.futures as cf
+          S='ADAUSDT'; months=[]; d=dt.date(2020,1,1)
+          while d<=dt.date(2026,11,1): months.append(d.strftime('%Y-%m')); d=(d.replace(day=28)+dt.timedelta(days=4)).replace(day=1)
+          days=[(dt.date(2026,12,1)+dt.timedelta(days=i)).isoformat() for i in range(5)]
+          def get(u):
+            for k in range(3):
+              try:
+                z=zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(u,timeout=90).read()))
+                return [l.split(',') for l in z.read(z.namelist()[0]).decode().splitlines() if l[:1].isdigit()]
+              except urllib.error.HTTPError: return []
+              except Exception: pass
+            return []
+          import urllib.error
+          def fetch(base,kind):
+            urls=[f'{base}/monthly/{kind}/{S}/1m/{S}-1m-{m}.zip' for m in months]+[f'{base}/daily/{kind}/{S}/1m/{S}-1m-{x}.zip' for x in days]
+            with cf.ThreadPoolExecutor(8) as ex: parts=list(ex.map(get,urls))
+            rows={}
+            for p in parts:
+              for r in p:
+                t=int(r[0]); t=t//1000 if t>10**14 else t; rows[t]=r
+            return rows,sum(1 for p in parts if not p),len(urls)
+          log=[]
+          for base,kind,tag,col in (('https://data.binance.vision/data/futures/um','premiumIndexKlines','PREMIUM_INDEX','premium_close'),('https://data.binance.vision/data/futures/um','indexPriceKlines','INDEX_PRICE','index_close'),('https://data.binance.vision/data/spot','klines','SPOT','spot_close')):
+            rows,eks,n=fetch(base,kind); ks=sorted(rows)
+            if not ks: log.append(f'{kind} boş'); continue
+            a=dt.datetime.utcfromtimestamp(ks[0]/1000); b=dt.datetime.utcfromtimestamp(ks[-1]/1000)
+            fn=f'data/{S}_{tag}_1m_UTC_{a:%Y%m%d}_THROUGH_{b:%Y%m%d}.csv.gz'
+            with gzip.open(fn,'wt',newline='') as f:
+              w=csv.writer(f); w.writerow(['time',col])
+              for k in ks: w.writerow([k,rows[k][4]])
+            log.append(f'{fn} {len(ks)} satır · boş/eksik dosya {eks}/{n}')
+          open(f'data/{S}_BASIS_LOG.txt','w').write('\n'.join(log)+'\n'); print('\n'.join(log))
+          PY
+      - name: commit
+        run: |
+          git config user.name "ohlc-bot"; git config user.email "ohlc-bot@users.noreply.github.com"
+          git add --sparse data/ADAUSDT_PREMIUM_INDEX_* data/ADAUSDT_INDEX_PRICE_* data/ADAUSDT_SPOT_* data/ADAUSDT_BASIS_LOG.txt
+          git commit -m "data: ADAUSDT premium index + index fiyatı + spot 1m (basis)" || echo nothing
+          git pull --rebase origin main && git push
