@@ -339,3 +339,7 @@ Goal: Pine + OHLC in → TV-equivalent backtest → sync check vs TV export → 
 
 ## 7. Speed notes
 - 1.2M 3m bars: PyneCore feature pass ≈ 3–5 min; arch. B strategy pass ≈ 30–60 s per variant → cache features to parquet, run grid in a loop or multiprocessing.
+
+## CANLI PORTFÖY DURUMU (güncel)
+- Teknik durum, Wunder ayarları, veri yapısı, yöntem ve son kararlar: `docs/CYBORG_PORTFOY_DURUM.md` (son güncelleme 2026-12-06).
+- Regülatör + veri: `CYBORG/regulator/` · motor: `CYBORG/engine/`.
