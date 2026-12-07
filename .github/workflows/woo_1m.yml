@@ -1,0 +1,42 @@
+name: woo-1m
+on:
+  push:
+    paths: ['.github/workflows/woo_1m.yml']
+permissions:
+  contents: write
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: '.github', sparse-checkout-cone-mode: false}
+      - name: WOOUSDT perp 1m (aylik + gunluk)
+        run: |
+          mkdir -p data
+          python3 - <<'PY'
+          import io, zipfile, urllib.request, gzip, datetime as dt
+          def rd(u):
+            try: return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=60).read()
+            except Exception: return None
+          S='WOOUSDT'; out=[]; log=[]
+          for y in range(2021,2027):
+            for m in range(1,13):
+              if (y,m)>(2026,11): break
+              b=rd(f'https://data.binance.vision/data/futures/um/monthly/klines/{S}/1m/{S}-1m-{y}-{m:02d}.zip')
+              if b:
+                z=zipfile.ZipFile(io.BytesIO(b)); L=[l for l in z.read(z.namelist()[0]).decode().splitlines() if l[:1].isdigit()]; out+=L; log.append(f'{y}-{m:02d} {len(L)}')
+          for d in range(1,7):
+            D=f'2026-12-{d:02d}'; b=rd(f'https://data.binance.vision/data/futures/um/daily/klines/{S}/1m/{S}-1m-{D}.zip')
+            if b:
+              z=zipfile.ZipFile(io.BytesIO(b)); L=[l for l in z.read(z.namelist()[0]).decode().splitlines() if l[:1].isdigit()]; out+=L; log.append(f'{D} {len(L)}')
+          with gzip.open('data/WOOUSDT_1m_FULL.csv.gz','wt') as f:
+            f.write('open_time,open,high,low,close,volume,close_time,quote_volume,count,taker_buy_base,taker_buy_quote,ignore\n'+'\n'.join(out)+'\n')
+          open('data/WOOUSDT_LOG.txt','w').write('\n'.join(log)+'\n'); print(log[0], log[-1], len(out))
+          PY
+      - name: commit
+        run: |
+          git config user.name "ohlc-bot"; git config user.email "ohlc-bot@users.noreply.github.com"
+          git add --sparse data/WOOUSDT_1m_FULL.csv.gz data/WOOUSDT_LOG.txt
+          git commit -m "data: WOOUSDT 1m" || echo nothing
+          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 15; done; exit 1
