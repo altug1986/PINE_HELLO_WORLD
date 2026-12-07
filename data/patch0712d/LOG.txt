@@ -1,0 +1,2 @@
+binance spot 0612 ok
+gate spot 1898
