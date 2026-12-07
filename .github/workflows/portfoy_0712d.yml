@@ -1,0 +1,39 @@
+name: portfoy-0712d
+on:
+  push:
+    paths: ['.github/workflows/portfoy_0712d.yml']
+permissions:
+  contents: write
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: '.github', sparse-checkout-cone-mode: false}
+      - name: ZEC spot 6 Ara Binance + 6-7 Ara Gate spot
+        run: |
+          mkdir -p data/patch0712d
+          python3 - <<'PY'
+          import io, zipfile, urllib.request, json, time
+          def rd(u):
+            try: return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=60).read()
+            except Exception as e: return None
+          log=[]
+          b=rd('https://data.binance.vision/data/spot/daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-06.zip')
+          if b:
+            z=zipfile.ZipFile(io.BytesIO(b)); open('data/patch0712d/ZECUSDT_SPOT_1m_0612.csv','w').write(z.read(z.namelist()[0]).decode()); log.append('binance spot 0612 ok')
+          else: log.append('binance spot 0612 EKSIK')
+          a=1796515200; e=int(time.time())//60*60; rows=[]
+          for st in range(a,e,1000*60):
+            r=rd(f'https://api.gateio.ws/api/v4/spot/candlesticks?currency_pair=ZEC_USDT&interval=1m&from={st}&to={min(st+999*60,e-60)}')
+            if r: rows+=json.loads(r)
+          json.dump(rows,open('data/patch0712d/GATE_ZEC_SPOT.json','w')); log.append(f'gate spot {len(rows)}')
+          open('data/patch0712d/LOG.txt','w').write('\n'.join(log)+'\n'); print(log)
+          PY
+      - name: commit
+        run: |
+          git config user.name "ohlc-bot"; git config user.email "ohlc-bot@users.noreply.github.com"
+          git add --sparse data/patch0712d || true
+          git commit -m "data: ZEC spot 6-7 Ara" || echo nothing
+          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 15; done; exit 1
