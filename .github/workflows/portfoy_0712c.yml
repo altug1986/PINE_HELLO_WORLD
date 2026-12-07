@@ -1,0 +1,53 @@
+name: portfoy-0712c
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/portfoy_0712c.yml']
+permissions:
+  contents: write
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: '.github', sparse-checkout-cone-mode: false}
+      - name: 6 Ara Binance + 6-7 Ara Gate 1m
+        run: |
+          mkdir -p data/patch0712c
+          python3 - <<'PY'
+          import io, zipfile, urllib.request, gzip, time, json
+          def rd(u,t=60):
+            for k in range(3):
+              try: return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=t).read()
+              except Exception as e:
+                if '404' in str(e): return None
+                time.sleep(5)
+          D='2026-12-06'; log=[]
+          K=['XMRUSDT','DOGEUSDT','1000PEPEUSDT','BATUSDT','LTCUSDT','ETCUSDT','ADAUSDT','BTCDOMUSDT','BTCUSDT','ZECUSDT','SUSHIUSDT','ETHUSDT','BNBUSDT','SOLUSDT','XRPUSDT','TRXUSDT','LINKUSDT']
+          for s in K:
+            b=rd(f'https://data.binance.vision/data/futures/um/daily/klines/{s}/1m/{s}-1m-{D}.zip')
+            if not b: log.append(f'EKSİK {s}'); continue
+            z=zipfile.ZipFile(io.BytesIO(b)); L=[l for l in z.read(z.namelist()[0]).decode().splitlines() if l[:1].isdigit()]
+            with gzip.open(f'data/patch0712c/{s}_1m.csv.gz','wt') as f: f.write('\n'.join(L)+'\n')
+            log.append(f'k {s} {len(L)}')
+          for s in ['XMRUSDT','1000PEPEUSDT','BTCUSDT','BATUSDT','SUSHIUSDT','ZECUSDT','DOGEUSDT','LTCUSDT','ETCUSDT','ADAUSDT','BTCDOMUSDT']:
+            b=rd(f'https://data.binance.vision/data/futures/um/daily/metrics/{s}/{s}-metrics-{D}.zip')
+            if not b: log.append(f'EKSİK m {s}'); continue
+            z=zipfile.ZipFile(io.BytesIO(b)); open(f'data/patch0712c/{s}_metrics.csv','w').write(z.read(z.namelist()[0]).decode()); log.append(f'm {s} ok')
+          a=1796515200; b_=int(time.time())//60*60
+          for s,c in [('XMRUSDT','XMR_USDT'),('DOGEUSDT','DOGE_USDT'),('1000PEPEUSDT','PEPE_USDT'),('BATUSDT','BAT_USDT'),('LTCUSDT','LTC_USDT'),('ETCUSDT','ETC_USDT'),('ADAUSDT','ADA_USDT'),('BTCUSDT','BTC_USDT'),('ZECUSDT','ZEC_USDT'),('SUSHIUSDT','SUSHI_USDT'),('BTCDOMUSDT','BTCDOM_USDT')]:
+            rows=[]
+            for st in range(a,b_,1000*60):
+              r=rd(f'https://api.gateio.ws/api/v4/futures/usdt/candlesticks?contract={c}&interval=1m&from={st}&to={min(st+999*60,b_-60)}')
+              if r: rows+=json.loads(r)
+            with open(f'data/patch0712c/GATE_{s}_1m.json','w') as f: json.dump(rows,f)
+            log.append(f'gate67 {s} {len(rows)}')
+          open('data/patch0712c/LOG.txt','w').write('\n'.join(log)+'\n'); print('\n'.join(log))
+          PY
+      - name: commit
+        run: |
+          git config user.name "ohlc-bot"; git config user.email "ohlc-bot@users.noreply.github.com"
+          git add --sparse data/patch0712c || true
+          git commit -m "data: 6 Ara Binance + 6-7 Ara Gate 1m" || echo nothing
+          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 15; done; exit 1
