@@ -1,0 +1,47 @@
+name: woo-metrics
+on:
+  push:
+    paths: ['.github/workflows/woo_metrics.yml']
+permissions:
+  contents: write
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: '.github', sparse-checkout-cone-mode: false}
+      - name: WOO metrics 5m + spot 1m
+        run: |
+          mkdir -p data
+          python3 - <<'PY'
+          import io, zipfile, urllib.request, gzip, datetime as dt
+          from concurrent.futures import ThreadPoolExecutor
+          def rd(u):
+            try: return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=60).read()
+            except Exception: return None
+          days=[(dt.date(2025,11,25)+dt.timedelta(d)).isoformat() for d in range(0,377)]
+          def met(D):
+            b=rd(f'https://data.binance.vision/data/futures/um/daily/metrics/WOOUSDT/WOOUSDT-metrics-{D}.zip')
+            if not b: return []
+            z=zipfile.ZipFile(io.BytesIO(b)); return z.read(z.namelist()[0]).decode().splitlines()[1:]
+          with ThreadPoolExecutor(16) as ex: R=list(ex.map(met,days))
+          hdr='create_time,symbol,sum_open_interest,sum_open_interest_value,count_toptrader_long_short_ratio,sum_toptrader_long_short_ratio,count_long_short_ratio,sum_taker_long_short_vol_ratio'
+          L=[l for r in R for l in r]
+          with gzip.open('data/WOOUSDT_METRICS_5m_2025_2026.csv.gz','wt') as f: f.write(hdr+'\n'+'\n'.join(L)+'\n')
+          out=[]
+          for y,m in [(2025,11),(2025,12)]+[(2026,k) for k in range(1,12)]:
+            b=rd(f'https://data.binance.vision/data/spot/monthly/klines/WOOUSDT/1m/WOOUSDT-1m-{y}-{m:02d}.zip')
+            if b: z=zipfile.ZipFile(io.BytesIO(b)); out+=[l for l in z.read(z.namelist()[0]).decode().splitlines() if l[:1].isdigit()]
+          for d in range(1,7):
+            b=rd(f'https://data.binance.vision/data/spot/daily/klines/WOOUSDT/1m/WOOUSDT-1m-2026-12-{d:02d}.zip')
+            if b: z=zipfile.ZipFile(io.BytesIO(b)); out+=[l for l in z.read(z.namelist()[0]).decode().splitlines() if l[:1].isdigit()]
+          with gzip.open('data/WOOUSDT_SPOT_1m_2025_2026.csv.gz','wt') as f: f.write('\n'.join(out)+'\n')
+          open('data/WOOUSDT_METRICS_LOG.txt','w').write(f'metrics satır {len(L)} gün {sum(1 for r in R if r)} | spot satır {len(out)}\n'); print(len(L),len(out))
+          PY
+      - name: commit
+        run: |
+          git config user.name "ohlc-bot"; git config user.email "ohlc-bot@users.noreply.github.com"
+          git add --sparse data/WOOUSDT_METRICS_5m_2025_2026.csv.gz data/WOOUSDT_SPOT_1m_2025_2026.csv.gz data/WOOUSDT_METRICS_LOG.txt
+          git commit -m "data: WOO metrics + spot" || echo nothing
+          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 15; done; exit 1
