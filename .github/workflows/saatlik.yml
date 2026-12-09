@@ -26,7 +26,7 @@ jobs:
                 time.sleep(4)
           def unz(b): z=zipfile.ZipFile(io.BytesIO(b)); return z.read(z.namelist()[0]).decode()
           O='data/saatlik'; log=[]
-          K=['XMRUSDT','DOGEUSDT','1000PEPEUSDT','BATUSDT','LTCUSDT','ETCUSDT','ADAUSDT','BTCDOMUSDT','BTCUSDT','ZECUSDT','SUSHIUSDT','ETHUSDT']
+          K=['XMRUSDT','DOGEUSDT','1000PEPEUSDT','BATUSDT','LTCUSDT','ETCUSDT','ADAUSDT','BTCDOMUSDT','BTCUSDT','ZECUSDT','SUSHIUSDT','ETHUSDT','WOOUSDT']
           d0=dt.date(2026,12,6); today=dt.datetime.utcnow().date(); days=[(d0+dt.timedelta(i)).isoformat() for i in range((today-d0).days)]
           for D in days:
             for s in K:
@@ -40,7 +40,7 @@ jobs:
             b=rd(f'https://data.binance.vision/data/spot/daily/klines/ZECUSDT/1m/ZECUSDT-1m-{D}.zip')
             if b: open(f'{O}/ZECUSDT_SPOT_1m_{D}.csv','w').write(unz(b)); log.append(f'spot ZEC {D}')
           a=int(dt.datetime(2026,12,6,tzinfo=dt.timezone.utc).timestamp()); e=int(time.time())//60*60
-          for s,c in [('XMRUSDT','XMR_USDT'),('DOGEUSDT','DOGE_USDT'),('1000PEPEUSDT','PEPE_USDT'),('BATUSDT','BAT_USDT'),('LTCUSDT','LTC_USDT'),('ETCUSDT','ETC_USDT'),('ADAUSDT','ADA_USDT'),('BTCUSDT','BTC_USDT'),('ZECUSDT','ZEC_USDT'),('SUSHIUSDT','SUSHI_USDT'),('ETHUSDT','ETH_USDT')]:
+          for s,c in [('XMRUSDT','XMR_USDT'),('DOGEUSDT','DOGE_USDT'),('1000PEPEUSDT','PEPE_USDT'),('BATUSDT','BAT_USDT'),('LTCUSDT','LTC_USDT'),('ETCUSDT','ETC_USDT'),('ADAUSDT','ADA_USDT'),('BTCUSDT','BTC_USDT'),('ZECUSDT','ZEC_USDT'),('SUSHIUSDT','SUSHI_USDT'),('ETHUSDT','ETH_USDT'),('WOOUSDT','WOO_USDT')]:
             rows=[]
             for st in range(a,e,1000*60):
               r=rd(f'https://api.gateio.ws/api/v4/futures/usdt/candlesticks?contract={c}&interval=1m&from={st}&to={min(st+999*60,e-60)}')
