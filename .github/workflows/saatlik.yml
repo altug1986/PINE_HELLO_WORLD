@@ -51,6 +51,11 @@ jobs:
             r=rd(f'https://api.gateio.ws/api/v4/spot/candlesticks?currency_pair=ZEC_USDT&interval=1m&from={st}&to={min(st+999*60,e-60)}')
             if r: rows+=json.loads(r)
           json.dump(rows,open(f'{O}/GATE_ZEC_SPOT.json','w')); log.append(f'gate spot ZEC {len(rows)}')
+          y=e-(e%86400)-86400
+          for s,c in [('BATUSDT','BAT_USDT'),('BTCUSDT','BTC_USDT'),('ZECUSDT','ZEC_USDT')]:
+            r=rd(f'https://api.gateio.ws/api/v4/futures/usdt/contract_stats?contract={c}&from={y}&interval=5m&limit=1000')
+            rows=json.loads(r) if r else []
+            json.dump(rows,open(f'{O}/GATE_{s}_stats.json','w')); log.append(f'gate stats {s} {len(rows)}')
           log.append('son '+dt.datetime.utcfromtimestamp(e).isoformat())
           open(f'{O}/LOG.txt','w').write('\n'.join(log)+'\n'); print('\n'.join(log[-5:]))
           PY
