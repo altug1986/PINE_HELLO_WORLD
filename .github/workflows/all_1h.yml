@@ -28,7 +28,7 @@ jobs:
             return out
           syms=sorted({p.rstrip('/').split('/')[-1] for p in lst('data/futures/um/daily/klines/')})
           syms=[s for s in syms if s.endswith('USDT')]
-          months=[]; d=dt.date(2023,1,1)
+          months=[]; d=dt.date(2022,1,1)
           while d<=dt.date(2026,11,1): months.append(d.strftime('%Y-%m')); d=(d.replace(day=28)+dt.timedelta(days=4)).replace(day=1)
           days=[(dt.date(2026,12,1)+dt.timedelta(days=i)).isoformat() for i in range(14)]
           def get(u):
@@ -56,5 +56,5 @@ jobs:
         run: |
           git config user.name "ohlc-bot"; git config user.email "ohlc-bot@users.noreply.github.com"
           git add --sparse data/all_1h
-          git commit -m "data: tüm aktif Binance USDT perp 1h kapanış + quote hacim (2023-01 → 2026-12-13)" || echo nothing
+          git commit -m "data: tüm aktif Binance USDT perp 1h kapanış + quote hacim (2022-01 → 2026-12-13)" || echo nothing
           git pull --rebase origin main && git push
