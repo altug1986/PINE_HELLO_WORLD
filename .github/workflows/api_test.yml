@@ -1,0 +1,10 @@
+name: api-test
+on:
+  push:
+    paths: ['.github/workflows/api_test.yml']
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in "https://fapi.binance.com/futures/data/openInterestHist?symbol=BATUSDT&period=5m&limit=3" "https://fapi.binance.com/futures/data/topLongShortPositionRatio?symbol=BATUSDT&period=5m&limit=3" "https://www.binance.com/futures/data/openInterestHist?symbol=BATUSDT&period=5m&limit=3" "https://fapi.binance.com/fapi/v1/ping"; do echo "== $u"; curl -s -m 20 -w " HTTP%{http_code}\n" "$u" | cut -c1-300; done
