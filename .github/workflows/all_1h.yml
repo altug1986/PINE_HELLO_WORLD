@@ -1,0 +1,60 @@
+name: tum-pariteler-1h
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/all_1h.yml']
+permissions:
+  contents: write
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: '.github', sparse-checkout-cone-mode: false}
+      - name: download
+        run: |
+          mkdir -p data/all_1h
+          python3 - <<'PY'
+          import io, zipfile, urllib.request, datetime as dt, gzip, csv, re, concurrent.futures as cf
+          def lst(prefix):
+            out=[]; marker=''
+            while True:
+              u='https://s3-ap-northeast-1.amazonaws.com/data.binance.vision?delimiter=/&prefix='+prefix+('&marker='+marker if marker else '')
+              x=urllib.request.urlopen(u,timeout=60).read().decode()
+              p=re.findall(r'<Prefix>([^<]+)</Prefix>',x)[1:]; out+=p
+              if '<IsTruncated>true' not in x or not p: break
+              marker=p[-1]
+            return out
+          syms=sorted({p.rstrip('/').split('/')[-1] for p in lst('data/futures/um/daily/klines/')})
+          syms=[s for s in syms if s.endswith('USDT')]
+          months=[]; d=dt.date(2024,12,1)
+          while d<=dt.date(2026,11,1): months.append(d.strftime('%Y-%m')); d=(d.replace(day=28)+dt.timedelta(days=4)).replace(day=1)
+          days=[(dt.date(2026,12,1)+dt.timedelta(days=i)).isoformat() for i in range(14)]
+          def get(u):
+            try:
+              z=zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(u,timeout=60).read()))
+              return [l.split(',') for l in z.read(z.namelist()[0]).decode().splitlines() if l[:1].isdigit()]
+            except Exception: return []
+          def one(sym):
+            r=get(f'https://data.binance.vision/data/futures/um/daily/klines/{sym}/1h/{sym}-1h-{days[-2]}.zip')
+            if not r: return sym,None
+            rows=[]
+            for m in months: rows+=get(f'https://data.binance.vision/data/futures/um/monthly/klines/{sym}/1h/{sym}-1h-{m}.zip')
+            for dd in days: rows+=get(f'https://data.binance.vision/data/futures/um/daily/klines/{sym}/1h/{sym}-1h-{dd}.zip')
+            return sym,{int(p[0]):(p[4],p[7]) for p in rows}
+          with cf.ThreadPoolExecutor(24) as ex: res=[x for x in ex.map(one,syms) if x[1]]
+          T=sorted({t for _,m in res for t in m})
+          for k,fn in ((0,'CLOSE'),(1,'QUOTEVOL')):
+            with gzip.open(f'data/all_1h/ALL_USDT_PERP_{fn}_1h.csv.gz','wt',newline='') as f:
+              w=csv.writer(f); w.writerow(['time']+[s for s,_ in res])
+              for t in T: w.writerow([t]+[(m[t][k] if t in m else '') for _,m in res])
+          log=f'{len(res)} aktif USDT perp / {len(syms)} listelenen · {len(T)} saat · {dt.datetime.utcfromtimestamp(T[0]/1000)} → {dt.datetime.utcfromtimestamp(T[-1]/1000)}'
+          open('data/all_1h/LOG.txt','w').write(log+'\n'); print(log)
+          PY
+      - name: commit
+        run: |
+          git config user.name "ohlc-bot"; git config user.email "ohlc-bot@users.noreply.github.com"
+          git add --sparse data/all_1h
+          git commit -m "data: tüm aktif Binance USDT perp 1h kapanış + quote hacim (2024-12 → 2026-12-13)" || echo nothing
+          git pull --rebase origin main && git push
