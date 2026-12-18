@@ -1,0 +1,6 @@
+data/XMRUSDT_PERP_VOL_1m_UTC_20220101_THROUGH_20221231.csv.gz 525600 satır / 525600 dakika (eksik dakika 0)
+data/XMRUSDT_PERP_VOL_1m_UTC_20230101_THROUGH_20231231.csv.gz 525600 satır / 525600 dakika (eksik dakika 0)
+data/XMRUSDT_PERP_VOL_1m_UTC_20240101_THROUGH_20241231.csv.gz 527040 satır / 527040 dakika (eksik dakika 0)
+data/XMRUSDT_PERP_VOL_1m_UTC_20250101_THROUGH_20251231.csv.gz 525600 satır / 525600 dakika (eksik dakika 0)
+data/XMRUSDT_PERP_VOL_1m_UTC_20260101_THROUGH_20261217.csv.gz 505440 satır / 505440 dakika (eksik dakika 0)
+boş/eksik dosya 0/76
