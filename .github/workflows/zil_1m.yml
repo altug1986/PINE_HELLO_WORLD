@@ -1,0 +1,59 @@
+name: zil-1m-full
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/zil_1m.yml']
+permissions:
+  contents: write
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: '.github', sparse-checkout-cone-mode: false}
+      - name: ZILUSDT perp 1m tam kolon (monthly + daily)
+        run: |
+          mkdir -p data
+          python3 - <<'PY'
+          import io, zipfile, urllib.request, datetime as dt, gzip, csv, concurrent.futures as cf
+          sym='ZILUSDT'
+          months=[]; d=dt.date(2019,9,1)
+          while d<=dt.date(2026,11,1): months.append(d.strftime('%Y-%m')); d=(d.replace(day=28)+dt.timedelta(days=4)).replace(day=1)
+          days=[(dt.date(2026,12,1)+dt.timedelta(days=i)).isoformat() for i in range(19)]
+          urls=[f'https://data.binance.vision/data/futures/um/monthly/klines/{sym}/1m/{sym}-1m-{m}.zip' for m in months]+\
+               [f'https://data.binance.vision/data/futures/um/daily/klines/{sym}/1m/{sym}-1m-{x}.zip' for x in days]
+          def get(u):
+            for k in range(3):
+              try:
+                z=zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(u,timeout=90).read()))
+                return [l.split(',') for l in z.read(z.namelist()[0]).decode().splitlines() if l[:1].isdigit()]
+              except urllib.error.HTTPError as e:
+                if e.code==404: return []
+              except Exception: pass
+            return []
+          with cf.ThreadPoolExecutor(12) as ex: parts=list(ex.map(get,urls))
+          rows={}
+          for p in parts:
+            for r in p: rows[int(r[0])]=r
+          ks=sorted(rows); log=[]
+          first=dt.datetime.utcfromtimestamp(ks[0]/1000); last=dt.datetime.utcfromtimestamp(ks[-1]/1000)
+          gaps=sum(1 for a,b in zip(ks,ks[1:]) if b-a!=60000)
+          byyear={}
+          for k in ks: byyear.setdefault(dt.datetime.utcfromtimestamp(k/1000).year,[]).append(k)
+          for y,kk in byyear.items():
+            fn=f'data/ZILUSDT_1m_{y}_THROUGH_{last:%Y%m%d}.csv.gz'
+            with gzip.open(fn,'wt',newline='') as f:
+              w=csv.writer(f); w.writerow(['time','open','high','low','close','volume','quote_volume','trades','taker_buy_base','taker_buy_quote'])
+              for k in kk:
+                r=rows[k]; w.writerow([r[0],r[1],r[2],r[3],r[4],r[5],r[7],r[8],r[9],r[10]])
+            log.append(f'{fn} {len(kk)} satır')
+          log.append(f'TOPLAM {len(ks)} satır {first} → {last} | boşluk sayısı {gaps}')
+          open('data/ZILUSDT_1m_LOG.txt','w').write('\n'.join(log)+'\n'); print('\n'.join(log))
+          PY
+      - name: commit
+        run: |
+          git config user.name "ohlc-bot"; git config user.email "ohlc-bot@users.noreply.github.com"
+          git add --sparse data/ZILUSDT_1m_* 
+          git commit -m "data: ZILUSDT perp 1m tam arşiv (data.binance.vision)" || echo nothing
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 15; done
