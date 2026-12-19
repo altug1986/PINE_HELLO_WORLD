@@ -1,0 +1,37 @@
+name: zil-1m-patch
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/zil_1m_patch.yml']
+permissions:
+  contents: write
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: '.github', sparse-checkout-cone-mode: false}
+      - name: ZIL daily yama
+        run: |
+          mkdir -p data
+          python3 - <<'PY'
+          import io, zipfile, urllib.request, gzip, csv
+          days=['2022-02-26','2022-02-27','2022-02-28','2022-04-01','2022-04-02','2026-12-19']; rows=[]; log=[]
+          for d in days:
+            u=f'https://data.binance.vision/data/futures/um/daily/klines/ZILUSDT/1m/ZILUSDT-1m-{d}.zip'
+            try:
+              z=zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(u,timeout=60).read()))
+              r=[l.split(',') for l in z.read(z.namelist()[0]).decode().splitlines() if l[:1].isdigit()]; rows+=r; log.append(f'{d} {len(r)}')
+            except Exception as e: log.append(f'{d} YOK {e}')
+          with gzip.open('data/ZILUSDT_1m_PATCH_GAPS2022_20261219.csv.gz','wt',newline='') as f:
+            w=csv.writer(f); w.writerow(['time','open','high','low','close','volume','quote_volume','trades','taker_buy_base','taker_buy_quote'])
+            for r in rows: w.writerow([r[0],r[1],r[2],r[3],r[4],r[5],r[7],r[8],r[9],r[10]])
+          open('data/ZILUSDT_1m_PATCH_LOG.txt','w').write('\n'.join(log)+'\n'); print('\n'.join(log))
+          PY
+      - name: commit
+        run: |
+          git config user.name "ohlc-bot"; git config user.email "ohlc-bot@users.noreply.github.com"
+          git add --sparse data/ZILUSDT_1m_PATCH_*
+          git commit -m "data: ZIL 1m yama (2022 boşlukları + 2026-12-19)" || echo nothing
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 15; done
