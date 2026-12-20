@@ -1,0 +1,34 @@
+name: zil-src-test
+on:
+  push:
+    paths: ['.github/workflows/zil_src_test.yml']
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: '.github', sparse-checkout-cone-mode: false}
+      - run: |
+          mkdir -p data
+          python3 - <<'PY' > data/ZIL_SRC_TEST.txt 2>&1
+          import urllib.request,time
+          e=int(time.time()); a=e-3600
+          U={'gate':f'https://api.gateio.ws/api/v4/futures/usdt/candlesticks?contract=ZIL_USDT&interval=1m&from={a}&to={e}',
+             'gate_c':'https://api.gateio.ws/api/v4/futures/usdt/contracts/ZIL_USDT',
+             'bybit':f'https://api.bybit.com/v5/market/kline?category=linear&symbol=ZILUSDT&interval=1&limit=5',
+             'okx':'https://www.okx.com/api/v5/market/candles?instId=ZIL-USDT-SWAP&bar=1m&limit=5',
+             'mexc':'https://contract.mexc.com/api/v1/contract/kline/ZIL_USDT?interval=Min1',
+             'kucoin':'https://api-futures.kucoin.com/api/v1/kline/query?symbol=ZILUSDTM&granularity=1',
+             'binfapi':'https://fapi.binance.com/fapi/v1/klines?symbol=ZILUSDT&interval=1m&limit=5',
+             'bitget':'https://api.bitget.com/api/v2/mix/market/candles?symbol=ZILUSDT&productType=usdt-futures&granularity=1m&limit=5',
+             'binfapi_oi':'https://fapi.binance.com/futures/data/openInterestHist?symbol=ZILUSDT&period=5m&limit=3'}
+          for k,u in U.items():
+            try: r=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=30).read().decode()[:300]; print(k,'OK',r)
+            except Exception as x: print(k,'ERR',str(x)[:120])
+          PY
+          cat data/ZIL_SRC_TEST.txt
+          git config user.name ohlc-bot; git config user.email ohlc-bot@users.noreply.github.com
+          git add --sparse data/ZIL_SRC_TEST.txt; git commit -m "zil src test" || true
+          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 10; done
