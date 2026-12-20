@@ -1,0 +1,40 @@
+name: zil-eth-metrics
+on:
+  push:
+    paths: ['.github/workflows/zil_metrics.yml']
+permissions:
+  contents: write
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: '.github', sparse-checkout-cone-mode: false}
+      - name: ZIL ETH metrics 5m
+        run: |
+          mkdir -p data
+          python3 - <<'PY'
+          import io, zipfile, urllib.request, gzip, datetime as dt
+          from concurrent.futures import ThreadPoolExecutor
+          def rd(u):
+            try: return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=60).read()
+            except Exception: return None
+          days=[(dt.date(2026,7,1)+dt.timedelta(d)).isoformat() for d in range(0,172)]
+          hdr='create_time,symbol,sum_open_interest,sum_open_interest_value,count_toptrader_long_short_ratio,sum_toptrader_long_short_ratio,count_long_short_ratio,sum_taker_long_short_vol_ratio'
+          for S in ('ZILUSDT','ETHUSDT'):
+            def met(D):
+              b=rd(f'https://data.binance.vision/data/futures/um/daily/metrics/{S}/{S}-metrics-{D}.zip')
+              if not b: return []
+              z=zipfile.ZipFile(io.BytesIO(b)); return z.read(z.namelist()[0]).decode().splitlines()[1:]
+            with ThreadPoolExecutor(16) as ex: R=list(ex.map(met,days))
+            L=[l for r in R for l in r]
+            with gzip.open(f'data/{S}_METRICS_5m_2026H2.csv.gz','wt') as f: f.write(hdr+'\n'+'\n'.join(L)+'\n')
+            print(S,len(L))
+          PY
+      - name: commit
+        run: |
+          git config user.name "ohlc-bot"; git config user.email "ohlc-bot@users.noreply.github.com"
+          git add --sparse data/ZILUSDT_METRICS_5m_2026H2.csv.gz data/ETHUSDT_METRICS_5m_2026H2.csv.gz
+          git commit -m "data: ZIL ETH metrics" || echo nothing
+          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 15; done; exit 1
