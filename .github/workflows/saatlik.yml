@@ -45,6 +45,11 @@ jobs:
             for st in range(a,e,1000*60):
               r=rd(f'https://api.gateio.ws/api/v4/futures/usdt/candlesticks?contract={c}&interval=1m&from={st}&to={min(st+999*60,e-60)}')
               if r: rows+=json.loads(r)
+            if s=='ZILUSDT':   # Gate ZIL vadeli delist → Bitget 1m
+              rows=[]
+              for st in range(a,e,200*60):
+                r=rd(f'https://api.bitget.com/api/v2/mix/market/candles?symbol=ZILUSDT&productType=usdt-futures&granularity=1m&startTime={st*1000}&endTime={min(st+200*60,e)*1000}&limit=200')
+                if r: rows+=[{'t':int(x[0])//1000,'o':x[1],'h':x[2],'l':x[3],'c':x[4]} for x in json.loads(r).get('data',[])]
             json.dump(rows,open(f'{O}/GATE_{s}_1m.json','w')); log.append(f'gate {s} {len(rows)}')
           rows=[]
           for st in range(a,e,1000*60):
