@@ -39,6 +39,9 @@ jobs:
               if b: open(f'{O}/{s}_metrics_{D}.csv','w').write(unz(b)); log.append(f'm {s} {D}')
             b=rd(f'https://data.binance.vision/data/spot/daily/klines/ZECUSDT/1m/ZECUSDT-1m-{D}.zip')
             if b: open(f'{O}/ZECUSDT_SPOT_1m_{D}.csv','w').write(unz(b)); log.append(f'spot ZEC {D}')
+            for s in ('WOOUSDT','BTCUSDT'):
+              b=rd(f'https://data.binance.vision/data/spot/daily/klines/{s}/1m/{s}-1m-{D}.zip')
+              if b: open(f'{O}/{s}_SPOT_1m_{D}.csv','w').write(unz(b)); log.append(f'spot {s} {D}')
           a=int(dt.datetime(d0.year,d0.month,d0.day,tzinfo=dt.timezone.utc).timestamp()); e=int(time.time())//60*60
           for s,c in [('XMRUSDT','XMR_USDT'),('DOGEUSDT','DOGE_USDT'),('1000PEPEUSDT','PEPE_USDT'),('BATUSDT','BAT_USDT'),('LTCUSDT','LTC_USDT'),('ETCUSDT','ETC_USDT'),('ADAUSDT','ADA_USDT'),('BTCUSDT','BTC_USDT'),('ZECUSDT','ZEC_USDT'),('SUSHIUSDT','SUSHI_USDT'),('ETHUSDT','ETH_USDT'),('WOOUSDT','WOO_USDT'),('ZILUSDT','ZIL_USDT')]:
             rows=[]
