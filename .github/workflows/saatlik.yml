@@ -64,14 +64,30 @@ jobs:
             r=rd(f'https://api.gateio.ws/api/v4/futures/usdt/contract_stats?contract={c}&from={y}&interval=5m&limit=1000')
             rows=json.loads(r) if r else []
             json.dump(rows,open(f'{O}/GATE_{s}_stats.json','w')); log.append(f'gate stats {s} {len(rows)}')
-          for u in ('https://api.bybit.com','https://api.bytick.com'):   # ZIL: Gate'te delist, OI + LS Bybit'ten (olmazsa gunluk dosya + son deger)
-            r=rd(f'{u}/v5/market/open-interest?category=linear&symbol=ZILUSDT&intervalTime=5min&limit=200'); q=rd(f'{u}/v5/market/account-ratio?category=linear&symbol=ZILUSDT&period=5min&limit=500')
-            if r and q: open(f'{O}/BYBIT_ZIL.json','w').write(json.dumps({'oi':json.loads(r),'ls':json.loads(q)})); log.append('bybit zil ok'); break
-          else: log.append('bybit zil yok')
-          for s in ('BTCDOMUSDT','ZILUSDT'):   # anlik fiyat vekili denemesi: fapi US'te kapaliysa atlanir
-            r=rd(f'https://www.binance.com/fapi/v1/klines?symbol={s}&interval=1m&limit=1500')
-            if r and r[:1]==b'[': open(f'{O}/BIN_{s}_1m.json','wb').write(r); log.append(f'binance {s} ok')
-            else: log.append(f'binance {s} yok')
+          # Binance'in kendi canli verisi: bugunun 1m mumlari + 5m OI / top trader (gunluk dosya bicimiyle)
+          BN='https://www.binance.com'; T0=a*1000; T1=e*1000
+          for s in K:
+            L=[]; st=T0
+            while st<T1:
+              r=rd(f'{BN}/fapi/v1/klines?symbol={s}&interval=1m&startTime={st}&limit=1500')
+              if not r or r[:1]!=b'[': break
+              q=json.loads(r)
+              if not q: break
+              L+=[x for x in q if x[6]<time.time()*1000]; st=q[-1][0]+60000
+              if len(q)<1500: break
+            if L:
+              with gzip.open(f'{O}/{s}_1m_canli.csv.gz','wt') as f: f.write('\n'.join(','.join(map(str,x)) for x in L)+'\n')
+            log.append(f'binance canli {s} {len(L)}')
+          for s in ['XMRUSDT','1000PEPEUSDT','BATUSDT','ZECUSDT','ZILUSDT','SUSHIUSDT','BTCUSDT','ETHUSDT','WOOUSDT']:
+            M={}
+            for yol,al,kol in (('openInterestHist','sumOpenInterest','sum_open_interest'),('topLongShortAccountRatio','longShortRatio','count_toptrader_long_short_ratio'),('topLongShortPositionRatio','longShortRatio','sum_toptrader_long_short_ratio')):
+              r=rd(f'{BN}/futures/data/{yol}?symbol={s}&period=5m&limit=500')
+              if r and r[:1]==b'[':
+                for x in json.loads(r): M.setdefault(int(x['timestamp']),{})[kol]=x[al]
+            kk=['sum_open_interest','count_toptrader_long_short_ratio','sum_toptrader_long_short_ratio']
+            R=[(t,v) for t,v in sorted(M.items()) if all(z in v for z in kk)]
+            if R: open(f'{O}/{s}_metrics_canli.csv','w').write('create_time,symbol,'+','.join(kk)+'\n'+'\n'.join(dt.datetime.utcfromtimestamp(t/1000).strftime('%Y-%m-%d %H:%M:%S')+f',{s},'+','.join(v[z] for z in kk) for t,v in R)+'\n')
+            log.append(f'binance metrics {s} {len(R)}')
           log.append('son '+dt.datetime.utcfromtimestamp(e).isoformat())
           open(f'{O}/LOG.txt','w').write('\n'.join(log)+'\n'); print('\n'.join(log[-5:]))
           PY
