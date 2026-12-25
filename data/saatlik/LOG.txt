@@ -60,20 +60,20 @@ m ZILUSDT 2026-12-24
 spot ZEC 2026-12-24
 spot WOOUSDT 2026-12-24
 spot BTCUSDT 2026-12-24
-gate XMRUSDT 3851
-gate DOGEUSDT 3851
-gate 1000PEPEUSDT 3851
-gate BATUSDT 3851
-gate LTCUSDT 3851
-gate ETCUSDT 3851
-gate ADAUSDT 3851
-gate BTCUSDT 3851
-gate ZECUSDT 3851
-gate SUSHIUSDT 3851
-gate ETHUSDT 3851
-gate WOOUSDT 3851
-gate ZILUSDT 3851
-gate spot ZEC 3851
+gate XMRUSDT 3854
+gate DOGEUSDT 3854
+gate 1000PEPEUSDT 3854
+gate BATUSDT 3854
+gate LTCUSDT 3854
+gate ETCUSDT 3854
+gate ADAUSDT 3854
+gate BTCUSDT 3854
+gate ZECUSDT 3854
+gate SUSHIUSDT 3854
+gate ETHUSDT 3854
+gate WOOUSDT 3854
+gate ZILUSDT 3854
+gate spot ZEC 3854
 gate stats BATUSDT 483
 gate stats BTCUSDT 483
 gate stats ZECUSDT 483
@@ -83,7 +83,27 @@ gate stats XMRUSDT 483
 gate stats 1000PEPEUSDT 483
 gate stats SUSHIUSDT 483
 gate stats WOOUSDT 483
-bybit zil yok
-binance BTCDOMUSDT ok
-binance ZILUSDT ok
-son 2026-12-25T16:11:00
+binance canli XMRUSDT 3855
+binance canli DOGEUSDT 3855
+binance canli 1000PEPEUSDT 3855
+binance canli BATUSDT 3855
+binance canli LTCUSDT 3855
+binance canli ETCUSDT 3855
+binance canli ADAUSDT 3855
+binance canli BTCDOMUSDT 3855
+binance canli BTCUSDT 3855
+binance canli ZECUSDT 3855
+binance canli SUSHIUSDT 3855
+binance canli ETHUSDT 3855
+binance canli WOOUSDT 3855
+binance canli ZILUSDT 3855
+binance metrics XMRUSDT 499
+binance metrics 1000PEPEUSDT 500
+binance metrics BATUSDT 500
+binance metrics ZECUSDT 500
+binance metrics ZILUSDT 500
+binance metrics SUSHIUSDT 499
+binance metrics BTCUSDT 500
+binance metrics ETHUSDT 500
+binance metrics WOOUSDT 500
+son 2026-12-25T16:14:00
