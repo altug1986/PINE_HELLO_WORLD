@@ -60,10 +60,18 @@ jobs:
             if r: rows+=json.loads(r)
           json.dump(rows,open(f'{O}/GATE_ZEC_SPOT.json','w')); log.append(f'gate spot ZEC {len(rows)}')
           y=e-(e%86400)-86400
-          for s,c in [('BATUSDT','BAT_USDT'),('BTCUSDT','BTC_USDT'),('ZECUSDT','ZEC_USDT'),('ZILUSDT','ZIL_USDT'),('ETHUSDT','ETH_USDT')]:
+          for s,c in [('BATUSDT','BAT_USDT'),('BTCUSDT','BTC_USDT'),('ZECUSDT','ZEC_USDT'),('ZILUSDT','ZIL_USDT'),('ETHUSDT','ETH_USDT'),('XMRUSDT','XMR_USDT'),('1000PEPEUSDT','PEPE_USDT'),('SUSHIUSDT','SUSHI_USDT'),('WOOUSDT','WOO_USDT')]:
             r=rd(f'https://api.gateio.ws/api/v4/futures/usdt/contract_stats?contract={c}&from={y}&interval=5m&limit=1000')
             rows=json.loads(r) if r else []
             json.dump(rows,open(f'{O}/GATE_{s}_stats.json','w')); log.append(f'gate stats {s} {len(rows)}')
+          for u in ('https://api.bybit.com','https://api.bytick.com'):   # ZIL: Gate'te delist, OI + LS Bybit'ten (olmazsa gunluk dosya + son deger)
+            r=rd(f'{u}/v5/market/open-interest?category=linear&symbol=ZILUSDT&intervalTime=5min&limit=200'); q=rd(f'{u}/v5/market/account-ratio?category=linear&symbol=ZILUSDT&period=5min&limit=500')
+            if r and q: open(f'{O}/BYBIT_ZIL.json','w').write(json.dumps({'oi':json.loads(r),'ls':json.loads(q)})); log.append('bybit zil ok'); break
+          else: log.append('bybit zil yok')
+          for s in ('BTCDOMUSDT','ZILUSDT'):   # anlik fiyat vekili denemesi: fapi US'te kapaliysa atlanir
+            r=rd(f'https://www.binance.com/fapi/v1/klines?symbol={s}&interval=1m&limit=1500')
+            if r and r[:1]==b'[': open(f'{O}/BIN_{s}_1m.json','wb').write(r); log.append(f'binance {s} ok')
+            else: log.append(f'binance {s} yok')
           log.append('son '+dt.datetime.utcfromtimestamp(e).isoformat())
           open(f'{O}/LOG.txt','w').write('\n'.join(log)+'\n'); print('\n'.join(log[-5:]))
           PY
