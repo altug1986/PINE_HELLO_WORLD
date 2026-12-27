@@ -60,43 +60,43 @@ m ZILUSDT 2026-12-26
 spot ZEC 2026-12-26
 spot WOOUSDT 2026-12-26
 spot BTCUSDT 2026-12-26
-gate XMRUSDT 4201
-gate DOGEUSDT 4201
-gate 1000PEPEUSDT 4201
-gate BATUSDT 4201
-gate LTCUSDT 4201
-gate ETCUSDT 4201
-gate ADAUSDT 4201
-gate BTCUSDT 4201
-gate ZECUSDT 4201
-gate SUSHIUSDT 4201
-gate ETHUSDT 4201
-gate WOOUSDT 4201
-gate ZILUSDT 4201
-gate spot ZEC 4201
-gate stats BATUSDT 553
-gate stats BTCUSDT 553
-gate stats ZECUSDT 553
+gate XMRUSDT 4279
+gate DOGEUSDT 4279
+gate 1000PEPEUSDT 4279
+gate BATUSDT 4279
+gate LTCUSDT 4279
+gate ETCUSDT 4279
+gate ADAUSDT 4279
+gate BTCUSDT 4279
+gate ZECUSDT 4279
+gate SUSHIUSDT 4279
+gate ETHUSDT 4279
+gate WOOUSDT 4279
+gate ZILUSDT 4279
+gate spot ZEC 4279
+gate stats BATUSDT 568
+gate stats BTCUSDT 568
+gate stats ZECUSDT 568
 gate stats ZILUSDT 0
-gate stats ETHUSDT 553
-gate stats XMRUSDT 553
-gate stats 1000PEPEUSDT 553
-gate stats SUSHIUSDT 553
-gate stats WOOUSDT 553
-binance canli XMRUSDT 4203
-binance canli DOGEUSDT 4203
-binance canli 1000PEPEUSDT 4203
-binance canli BATUSDT 4203
-binance canli LTCUSDT 4203
-binance canli ETCUSDT 4203
-binance canli ADAUSDT 4203
-binance canli BTCDOMUSDT 4203
-binance canli BTCUSDT 4203
-binance canli ZECUSDT 4203
-binance canli SUSHIUSDT 4203
-binance canli ETHUSDT 4203
-binance canli WOOUSDT 4203
-binance canli ZILUSDT 4203
+gate stats ETHUSDT 568
+gate stats XMRUSDT 568
+gate stats 1000PEPEUSDT 568
+gate stats SUSHIUSDT 568
+gate stats WOOUSDT 568
+binance canli XMRUSDT 4281
+binance canli DOGEUSDT 4281
+binance canli 1000PEPEUSDT 4281
+binance canli BATUSDT 4281
+binance canli LTCUSDT 4281
+binance canli ETCUSDT 4281
+binance canli ADAUSDT 4281
+binance canli BTCDOMUSDT 4281
+binance canli BTCUSDT 4281
+binance canli ZECUSDT 4281
+binance canli SUSHIUSDT 4281
+binance canli ETHUSDT 4281
+binance canli WOOUSDT 4281
+binance canli ZILUSDT 4281
 binance metrics XMRUSDT 500
 binance metrics 1000PEPEUSDT 500
 binance metrics BATUSDT 500
@@ -106,4 +106,4 @@ binance metrics SUSHIUSDT 500
 binance metrics BTCUSDT 500
 binance metrics ETHUSDT 500
 binance metrics WOOUSDT 500
-son 2026-12-27T22:01:00
+son 2026-12-27T23:19:00
