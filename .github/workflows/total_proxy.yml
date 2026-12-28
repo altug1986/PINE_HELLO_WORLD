@@ -1,0 +1,29 @@
+name: total-proxy-5m
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/total_proxy.yml', 'scripts/total_proxy.py']
+permissions:
+  contents: write
+concurrency: {group: total-proxy, cancel-in-progress: true}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            data/TOTAL_PROXY
+      - name: TOTAL_PROXY 5m kur
+        run: |
+          pip install -q numpy pandas
+          set -o pipefail
+          python3 -u scripts/total_proxy.py 2>&1 | tee /tmp/run.txt || { tail -60 /tmp/run.txt > data/TOTAL_PROXY/HATA.txt; }
+      - name: commit
+        run: |
+          git config user.name "ohlc-bot"; git config user.email "ohlc-bot@users.noreply.github.com"
+          git add data/TOTAL_PROXY
+          git commit -m "data: TOTAL_PROXY 5m (ilk 125 coin, 2020→)" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push && break; sleep 20; done
