@@ -3,8 +3,8 @@ coin 238 coin-ay 5910
 fiyat yok: cro
 fiyat yok: okb
 fiyat yok: gt
-fiyat yok: mnt
 fiyat yok: ht
+fiyat yok: mnt
 fiyat yok: cel
 fiyat yok: ohm
 fiyat yok: flr
@@ -37,21 +37,22 @@ fiyat yok: ae
 fiyat yok: ardr
 fiyat yok: ron
 fiyat yok: ethw
-fiyat yok: bianrensheng
 fiyat yok: rbn
+fiyat yok: bianrensheng
 fiyat yok: babydoge
 fiyat yok: waxp
 fiyat yok: adi
 fiyat yok: akt
+yayilan gun basi sicrama bp: medyan 4.0 p95 21.6 maks 663
 satir 735264 2020-01-01 00:00 -> 2026-12-27 23:55 | bos/sifir 0 | OHLC hata 0
 1m fiyatli pay % yil ort {2020: 91.1, 2021: 92.0, 2022: 83.4, 2023: 85.5, 2024: 90.7, 2025: 90.6, 2026: 85.7}
 stabil/sabit pay % {2020: 4.1, 2021: 5.2, 2022: 13.5, 2023: 11.8, 2024: 7.2, 2025: 7.9, 2026: 13.0}
-gun basi sicrama bp: medyan 4.03 p95 21.64 p99 44.34 maks 709.8 | gun ici p99 1.06
-en buyuk gun basi sicramalar [('2021-05-12', 710), ('2021-05-25', 310), ('2020-01-15', 176), ('2020-04-04', 107), ('2020-01-16', 90), ('2020-02-07', 90), ('2020-02-14', 78), ('2023-03-11', 74), ('2020-08-21', 73), ('2023-02-11', 71), ('2023-01-22', 69), ('2020-06-19', 63)]
+gun basi sicrama bp: medyan 0.00 p95 0.00 p99 0.00 maks 0.0 | gun ici p99 1.06
+en buyuk gun basi sicramalar [('2020-01-02', 0), ('2020-01-03', 0), ('2020-01-04', 0), ('2020-01-05', 0), ('2020-01-06', 0), ('2020-01-07', 0), ('2020-01-08', 0), ('2020-01-09', 0), ('2020-01-10', 0), ('2020-01-11', 0), ('2020-01-12', 0), ('2020-01-13', 0)]
 en buyuk 5m hareketler % [('2020-03-13 02:35', np.float64(16.96)), ('2021-05-19 12:55', np.float64(11.95)), ('2021-05-19 12:50', np.float64(-11.42)), ('2021-09-07 15:05', np.float64(-10.99)), ('2021-05-19 13:15', np.float64(10.5)), ('2021-05-19 13:05', np.float64(-10.34)), ('2025-10-10 21:15', np.float64(-9.86)), ('2020-03-12 10:55', np.float64(-9.32))]
 gun sonu vs CoinMetrics ilk125 %: medyan -0.03 |p95| 0.59
 yil sonu/son T$ {2020: np.float64(0.752), 2021: np.float64(2.119), 2022: np.float64(0.782), 2023: np.float64(1.605), 2024: np.float64(3.18), 2025: np.float64(2.938), 2026: np.float64(1.785)}
 ATH 2025-10-06 18:55 4.256
-BTC ile 5m korelasyon 0.968
-bagimsiz canli seviye api.coingecko.com 1.791 T$ 2026-12-28 20:58
-bagimsiz canli seviye api.coinpaprika.com 1.854 T$ 2026-12-28 20:58
+BTC ile 5m korelasyon 0.969
+bagimsiz canli seviye api.coingecko.com 1.798 T$ 2026-12-28 21:03
+bagimsiz canli seviye api.coinpaprika.com 1.857 T$ 2026-12-28 21:03
