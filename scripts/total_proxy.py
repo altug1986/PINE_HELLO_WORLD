@@ -103,13 +103,18 @@ if __name__=='__main__':
     E=F.shift(1).where(ELIG&~COV); fl=[c for c in E if c in FLAT]; flat=E[fl].sum(axis=1).to_numpy(); rest=E.drop(columns=fl).sum(axis=1).to_numpy()
     k=np.divide(rest,altref,out=np.zeros(D),where=altref>0)
     tot[:4]+=np.repeat(flat,1440)+alt*np.repeat(k,1440)              # listede olmayan altlar alt-sepetle, stabiller sabit
-    s0=int((START-P0)/pd.Timedelta('1min')); T=tot[:,s0:]; n=T.shape[1]//5; Z=T.reshape(5,n,5)
+    s0=int((START-P0)/pd.Timedelta('1min')); T=tot[:,s0:]
+    # gun basi arz/liste sicramasi: gun icine dogrusal yayilir (gun basinda bilinir, nedensel; gun sonu seviyesi degismez)
+    G=T[:4].reshape(4,-1,1440); f=np.ones(G.shape[1]); f[1:]=G[3,:-1,-1]/G[0,1:,0]
+    log('yayilan gun basi sicrama bp: medyan %.1f p95 %.1f maks %.0f'%tuple(np.r_[np.median(abs(f-1)),np.quantile(abs(f-1),.95),abs(f-1).max()]*1e4))
+    G*=1+(f-1)[None,:,None]*(1-np.arange(1440)/1439)[None,None,:]
+    n=T.shape[1]//5; Z=T.reshape(5,n,5)
     o=Z[0,:,0]; c=Z[3,:,-1]; hi=np.maximum(Z[0].max(1),Z[3].max(1)); lo=np.minimum(Z[0].min(1),Z[3].min(1))
     t=int(START.timestamp())*1000+np.arange(n)*300000
     df=pd.DataFrame({'time':t,'datetime_utc':pd.to_datetime(t,unit='ms').strftime('%Y-%m-%d %H:%M'),
       'open':o/1e6,'high':hi/1e6,'low':lo/1e6,'close':c/1e6,'high_max':Z[1].max(1)/1e6,'low_min':Z[2].min(1)/1e6,'quote_volume':Z[4].sum(1)/1e6})
-    for q in df.columns[2:8]: df[q]=df[q].round(1)
-    df.quote_volume=df.quote_volume.round(2)
+    for q in df.columns[2:8]: df[q]=df[q].round(0).astype('int64')
+    df.quote_volume=df.quote_volume.round(1)
     yr=pd.to_datetime(df.time,unit='ms').dt.year
     for y,g in df.groupby(yr): g.to_csv(f'{OUT}/TOTAL_PROXY_5m_UTC_{y}.csv.gz',index=False)
     # denetim
