@@ -29,50 +29,53 @@ m ZILUSDT 2026-12-26
 spot ZEC 2026-12-26
 spot WOOUSDT 2026-12-26
 spot BTCUSDT 2026-12-26
-gate XMRUSDT 2884
-gate DOGEUSDT 2884
-gate 1000PEPEUSDT 2884
-gate BATUSDT 2884
-gate LTCUSDT 2884
-gate ETCUSDT 2884
-gate ADAUSDT 2884
-gate BTCUSDT 2884
-gate ZECUSDT 2884
-gate SUSHIUSDT 2884
-gate ETHUSDT 2884
-gate WOOUSDT 2884
-gate ZILUSDT 2884
-gate spot ZEC 2884
-gate stats BATUSDT 289
-gate stats BTCUSDT 289
-gate stats ZECUSDT 289
+spot ZEC 2026-12-27
+spot WOOUSDT 2026-12-27
+spot BTCUSDT 2026-12-27
+gate XMRUSDT 3245
+gate DOGEUSDT 3245
+gate 1000PEPEUSDT 3245
+gate BATUSDT 3245
+gate LTCUSDT 3245
+gate ETCUSDT 3245
+gate ADAUSDT 3245
+gate BTCUSDT 3245
+gate ZECUSDT 3245
+gate SUSHIUSDT 3245
+gate ETHUSDT 3245
+gate WOOUSDT 3245
+gate ZILUSDT 3245
+gate spot ZEC 3245
+gate stats BATUSDT 361
+gate stats BTCUSDT 361
+gate stats ZECUSDT 361
 gate stats ZILUSDT 0
-gate stats ETHUSDT 289
-gate stats XMRUSDT 289
-gate stats 1000PEPEUSDT 289
-gate stats SUSHIUSDT 289
-gate stats WOOUSDT 289
-binance canli XMRUSDT 2885
-binance canli DOGEUSDT 2885
-binance canli 1000PEPEUSDT 2885
-binance canli BATUSDT 2885
-binance canli LTCUSDT 2885
-binance canli ETCUSDT 2885
-binance canli ADAUSDT 2885
-binance canli BTCDOMUSDT 2885
-binance canli BTCUSDT 2885
-binance canli ZECUSDT 2885
-binance canli SUSHIUSDT 2885
-binance canli ETHUSDT 2885
-binance canli WOOUSDT 2885
-binance canli ZILUSDT 2885
+gate stats ETHUSDT 361
+gate stats XMRUSDT 361
+gate stats 1000PEPEUSDT 361
+gate stats SUSHIUSDT 361
+gate stats WOOUSDT 361
+binance canli XMRUSDT 3246
+binance canli DOGEUSDT 3246
+binance canli 1000PEPEUSDT 3246
+binance canli BATUSDT 3246
+binance canli LTCUSDT 3246
+binance canli ETCUSDT 3246
+binance canli ADAUSDT 3246
+binance canli BTCDOMUSDT 3246
+binance canli BTCUSDT 3246
+binance canli ZECUSDT 3246
+binance canli SUSHIUSDT 3246
+binance canli ETHUSDT 3246
+binance canli WOOUSDT 3246
+binance canli ZILUSDT 3246
 binance metrics XMRUSDT 500
-binance metrics 1000PEPEUSDT 499
-binance metrics BATUSDT 499
+binance metrics 1000PEPEUSDT 500
+binance metrics BATUSDT 500
 binance metrics ZECUSDT 500
 binance metrics ZILUSDT 500
-binance metrics SUSHIUSDT 499
+binance metrics SUSHIUSDT 500
 binance metrics BTCUSDT 500
 binance metrics ETHUSDT 500
-binance metrics WOOUSDT 499
-son 2026-12-28T00:04:00
+binance metrics WOOUSDT 500
+son 2026-12-28T06:05:00
